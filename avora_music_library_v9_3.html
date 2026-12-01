@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812">
+<title>AVORA 9.2 — Feel Every Beat</title>
+<style>
+:root{--bg:#090812;--panel:#151224;--panel2:#201a35;--purple:#9b6cff;--pink:#e26bce;--muted:#aaa3bd;--white:#f8f5ff;--line:#ffffff12}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38205e 0,transparent 34%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:112px}
+header{padding:25px 19px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;background:linear-gradient(100deg,#fff,#b99aff 60%,#ed9cdb);color:transparent;background-clip:text}
+.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
+.avatar{width:39px;height:39px;border-radius:14px;background:linear-gradient(135deg,#7545c9,#d26ec4);display:grid;place-items:center;font-weight:800}
+main{max-width:680px;margin:auto;padding:0 16px}
+.hello{font-size:25px;font-weight:800;margin:12px 3px 3px}.sub{color:var(--muted);font-size:13px;margin:0 3px 18px}
+.search{background:#ffffff0c;border:1px solid var(--line);border-radius:15px;padding:13px 15px;display:flex;gap:10px;align-items:center;margin-bottom:23px}
+.search input{background:none;border:0;outline:0;color:white;width:100%;font:inherit}.search input::placeholder{color:#938ba8}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.section-head h2{font-size:17px;margin:0}.small{color:#bca5f4;font-size:12px}
+.filters{display:flex;gap:8px;overflow:auto;padding:1px 0 7px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#ffffff09;color:#d5cfe2;padding:8px 14px;border-radius:99px;font-size:12px}.chip.active{background:linear-gradient(100deg,#7444c8,#a45bd0);border-color:transparent;color:white}
+.hero{border-radius:23px;padding:19px;min-height:166px;background:linear-gradient(115deg,#39205f,#8b4fbd 65%,#d06ebc);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero:after{content:"♫";position:absolute;left:17px;top:-26px;font-size:160px;color:#ffffff18;transform:rotate(-12deg)}
+.hero .eyebrow{font-size:11px;letter-spacing:2px;color:#f0dfff}.hero h2{font-size:25px;margin:7px 0}.hero p{font-size:12px;margin:0 0 13px;color:#f5eaff}.hero button{border:0;border-radius:99px;background:white;color:#48266e;padding:9px 17px;font-weight:800;width:max-content}
+.moods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mood{border:1px solid var(--line);border-radius:17px;padding:15px;min-height:76px;background:linear-gradient(135deg,#211a35,#151222);font-weight:750}.mood span{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+.tracklist{display:flex;flex-direction:column;gap:8px}
+.queue-panel{display:none;margin-top:12px;padding:12px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff09}.queue-panel.open{display:block}.queue-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12px}.queue-list{max-height:190px;overflow:auto}.queue-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:11px}.queue-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.queue-row button,.queue-toggle{border:1px solid #ffffff20;background:#ffffff10;color:#eee;border-radius:9px;padding:6px 9px;font:inherit}.queue-toggle{font-size:11px}.recent-wrap{margin:18px 0 22px}.recent-wrap .section-head{margin-top:0}.recent-item{display:flex;align-items:center;gap:10px;padding:9px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff0b;margin-bottom:7px}.recent-item .cover{width:39px;height:39px}.recent-item .info{flex:1;min-width:0}.recent-item button{border:0;background:#ffffff12;color:#eee3ff;border-radius:10px;padding:7px 11px}.track{display:flex;align-items:center;gap:11px;padding:9px;border-radius:15px;background:#ffffff08;border:1px solid #ffffff08}
+.cover{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#55358b,#d06dbb);display:grid;place-items:center;font-size:20px;flex:none}
+.info{min-width:0;flex:1}.info strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{color:var(--muted);font-size:11px}
+.track button{border:0;background:none;color:#cbb8ff;font-size:18px;padding:5px}.empty{color:var(--muted);text-align:center;padding:18px;font-size:12px}
+.import{width:100%;border:1px dashed #a77be9;background:#a77be912;color:#e6d7ff;border-radius:15px;padding:13px;font:inherit;font-size:13px;margin-top:12px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#100d1df2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.player-inner{max-width:680px;margin:auto}.now{display:flex;align-items:center;gap:10px}.now .cover{width:42px;height:42px}.now .info strong{font-size:12px}.controls{display:flex;align-items:center;gap:13px}.controls button{background:none;border:0;color:white;font-size:19px}.controls .play{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#8a55df,#d36bc2);font-size:17px}
+.progress{height:3px;background:#ffffff20;border-radius:9px;margin:9px 0 0;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#9b6cff,#e26bce)}
+audio{display:none}
+footer{text-align:center;color:#6e667e;font-size:10px;padding:25px 0}
+.full-player{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 22%,#58318a 0,#211534 42%,#090812 82%);overflow:auto}
+.full-player.open{display:flex}
+.fp-top{display:flex;align-items:center;justify-content:space-between;color:#eee3ff}
+.fp-top button,.fp-actions button{border:0;background:#ffffff12;color:white;border-radius:13px;padding:10px 13px;font-size:18px}
+.fp-label{text-align:center;font-size:10px;letter-spacing:3px;color:#c8b3ee}
+.fp-art{width:min(76vw,340px);aspect-ratio:1;margin:22px auto 25px;border-radius:28px;background:linear-gradient(145deg,#a16bea,#45245f 55%,#e37bc6);box-shadow:0 22px 65px #0008;display:grid;place-items:center;position:relative;overflow:hidden}
+.fp-art:before,.fp-art:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:75%;aspect-ratio:1}
+.fp-art:after{width:52%}
+.fp-note{font-size:100px;text-shadow:0 8px 30px #0005;z-index:1}
+.fp-wave{height:28px;display:flex;align-items:center;justify-content:center;gap:4px;margin:10px auto 17px}
+.fp-wave i{display:block;width:3px;border-radius:8px;background:#d8b8ff;height:8px;animation:wave 850ms ease-in-out infinite alternate}
+.fp-wave i:nth-child(3n){animation-delay:-400ms}.fp-wave i:nth-child(2n){animation-delay:-200ms}
+@keyframes wave{to{height:25px;opacity:.55}}
+.fp-meta{text-align:center}.fp-meta h2{font-size:21px;margin:0 0 5px;overflow-wrap:anywhere}.fp-meta p{font-size:13px;color:#c5b5dc;margin:0}
+.fp-progress{margin:22px 0 6px}.fp-progress input{width:100%;accent-color:#c18aff}.fp-times{display:flex;justify-content:space-between;color:#c0b2d4;font-size:10px;direction:ltr}
+.fp-controls{display:flex;align-items:center;justify-content:center;gap:25px;margin:18px 0}.fp-controls button{border:0;background:none;color:white;font-size:25px}.fp-controls .big-play{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#9b6cff,#dc73ca);font-size:25px;box-shadow:0 8px 28px #9b6cff55}
+.fp-bottom{display:flex;align-items:center;justify-content:space-between;color:#d8c9ed;font-size:12px}.fp-bottom label{display:flex;align-items:center;gap:8px}.fp-bottom input{width:100px;accent-color:#c18aff}
+.fp-actions{display:flex;justify-content:space-between;gap:12px}.fp-actions button.active{color:#e7b8ff;background:#9b6cff35}
+.now{cursor:pointer}
+
+ .playlist-create{display:flex;gap:7px;margin:0 0 12px}
+.playlist-create input{min-width:0;flex:1;background:#ffffff0c;border:1px solid var(--line);border-radius:12px;padding:11px;color:white;font:inherit;font-size:12px;outline:none}
+.playlist-create select{background:#211a35;color:white;border:1px solid var(--line);border-radius:12px;padding:0 8px;font-size:17px}
+.playlist-create button{border:0;border-radius:12px;background:linear-gradient(120deg,#7444c8,#a45bd0);color:white;padding:0 13px;font:inherit;font-size:12px;font-weight:800}
+.playlist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.playlist-card{position:relative;min-height:106px;border:1px solid var(--line);border-radius:17px;padding:13px;background:linear-gradient(135deg,#2b1d48,#171324);overflow:hidden}
+.playlist-card:nth-child(4n+2){background:linear-gradient(135deg,#49234e,#20152c)}
+.playlist-card:nth-child(4n+3){background:linear-gradient(135deg,#253b54,#151b2b)}
+.playlist-card:nth-child(4n+4){background:linear-gradient(135deg,#54324a,#211827)}
+.playlist-card .emoji{font-size:25px}.playlist-card strong{display:block;font-size:13px;margin-top:8px;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.playlist-card small{color:#d0c3e3;font-size:10px}.playlist-card .pl-actions{position:absolute;left:7px;top:7px;display:flex;gap:2px}
+.playlist-card button{border:0;background:#0003;color:white;border-radius:8px;padding:4px 6px}
+.playlist-card.selected{outline:2px solid #b48aff}
+.pl-detail{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
+.pl-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700}
+.pl-detail button{border:1px solid var(--line);background:#ffffff0b;color:#e8dcff;border-radius:10px;padding:7px 9px;font-size:11px}
+.pl-song{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}
+@media(min-width:600px){.moods{grid-template-columns:repeat(3,1fr)}}
+
+.account-btn{border:0;cursor:pointer;color:white}
+.account-overlay{position:fixed;inset:0;z-index:30;background:#080611eF;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.account-overlay.open{display:flex}
+.account-card{width:min(100%,430px);background:linear-gradient(145deg,#211735,#120f20);border:1px solid #ffffff20;border-radius:25px;padding:22px;box-shadow:0 24px 80px #0009}
+.account-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.account-head h2{margin:0;font-size:19px}
+.account-close{border:0;background:#ffffff12;color:white;border-radius:11px;padding:8px 12px;font-size:18px}
+.account-intro{color:#bdb2d0;font-size:12px;line-height:1.9;margin:0 0 17px}
+.account-tabs{display:flex;gap:8px;margin-bottom:15px}
+.account-tabs button{flex:1;border:1px solid #ffffff18;background:#ffffff09;color:#d8cde8;border-radius:12px;padding:10px;font:inherit;font-size:12px}
+.account-tabs button.active{background:linear-gradient(110deg,#7444c8,#a45bd0);color:white;border-color:transparent}
+.account-field{display:block;color:#e8def6;font-size:12px;margin:12px 0 6px}
+.account-input{width:100%;background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:13px;color:white;font:inherit;outline:none;direction:ltr;text-align:left}
+.account-input:focus{border-color:#a77be9}
+.account-submit{width:100%;border:0;border-radius:13px;padding:13px;margin-top:17px;background:linear-gradient(110deg,#7444c8,#bd62c7);color:white;font:inherit;font-weight:800}
+.account-note{font-size:10px;color:#a99dbb;line-height:1.8;margin:13px 0 0}
+.account-status{font-size:12px;color:#d8baff;min-height:20px;margin-top:9px}
+.account-profile{text-align:center;padding:8px 0}
+.account-big-avatar{width:66px;height:66px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#7545c9,#d26ec4);font-size:26px;font-weight:900}
+.account-profile strong{display:block;overflow-wrap:anywhere}
+.account-profile small{display:block;color:#bdb2d0;margin-top:6px}
+.account-secondary{border:1px solid #ffffff20;background:#ffffff0c;color:#eee5fa;border-radius:12px;padding:11px 15px;margin-top:14px}
+@media(min-width:600px){.account-card{padding:26px}}
+
+
+/* AVORA v6 home experience */
+body{padding-bottom:178px}
+header{padding-top:22px}
+.header-tools{display:flex;align-items:center;gap:10px}
+.header-tools button{width:39px;height:39px;border:1px solid var(--line);border-radius:14px;background:#ffffff0c;color:#eee;font-size:19px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 30px}
+.quick-tile{min-height:76px;border:1px solid #ffffff10;border-radius:15px;background:linear-gradient(135deg,#292333,#191622);display:flex;align-items:center;justify-content:space-between;padding:12px;gap:8px;color:#f7f2ff;font-weight:700;font-size:12px}
+.quick-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:23px;flex:none;background:#8053d8}
+.quick-tile:nth-child(2) .quick-icon{background:#d95465}
+.quick-tile:nth-child(3) .quick-icon{background:#24b879}
+.quick-tile:nth-child(4) .quick-icon{background:#e9bd3f}
+.home-section{margin:27px 0 34px}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px}
+.home-section-head h2{font-size:19px;margin:0;font-weight:850}
+.home-section-head button{border:0;background:none;color:#bdb0d1;font:inherit;font-size:11px}
+.reel-row,.theme-row{display:flex;gap:11px;overflow:auto;padding:2px 1px 8px;scrollbar-width:none}
+.reel{width:100px;height:148px;flex:none;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:10px;text-align:center;background:linear-gradient(150deg,#7256a6,#252039 65%,#111)}
+.reel:nth-child(2){background:linear-gradient(150deg,#397d78,#1a2d36 65%,#111)}
+.reel:nth-child(3){background:linear-gradient(150deg,#a56a7c,#39263e 65%,#111)}
+.reel:nth-child(4){background:linear-gradient(150deg,#6c7b9b,#242c48 65%,#111)}
+.reel:before{content:"♫";position:absolute;top:12px;font-size:52px;color:#ffffff55}
+.reel span{position:relative;font-size:11px;font-weight:750;text-shadow:0 2px 8px #000}
+.theme-card{width:145px;height:142px;flex:none;border-radius:18px;padding:13px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:linear-gradient(145deg,#a66b7b,#44304c)}
+.theme-card:nth-child(2){background:linear-gradient(145deg,#7755aa,#282044)}
+.theme-card:nth-child(3){background:linear-gradient(145deg,#357ca1,#182b50)}
+.theme-card:nth-child(4){background:linear-gradient(145deg,#b28a43,#49351e)}
+.theme-card:nth-child(5){background:linear-gradient(145deg,#3b8b80,#1c3437)}
+.theme-card b{font-size:17px;position:relative}
+.theme-card small{font-size:10px;color:#f4eafa;position:relative}
+.theme-card:before{content:attr(data-symbol);position:absolute;top:6px;left:10px;font-size:65px;color:#ffffff35}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;height:72px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#211f24f5;border-top:1px solid #ffffff14;backdrop-filter:blur(15px)}
+.bottom-nav button{flex:1;border:0;background:none;color:#a8a4ae;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}
+.bottom-nav button span{font-size:22px;line-height:1.1}
+.bottom-nav button.active{color:#f1cc54;font-weight:800}
+.player{bottom:72px}
+.account-methods{display:flex;gap:8px;margin:0 0 13px}
+.account-methods button{flex:1;border:1px solid #ffffff20;background:#ffffff09;color:#ddd1ed;border-radius:11px;padding:10px;font:inherit;font-size:12px}
+.account-methods button.active{background:#8a55df;color:white;border-color:transparent}
+.account-input[dir="rtl"]{text-align:right}
+@media(max-width:370px){.quick-tile{font-size:11px;padding:9px}.quick-icon{width:38px;height:38px}}
+
+
+.meta-edit{border:1px solid #ffffff1c;background:#ffffff0b;color:#e8dcff;border-radius:9px;padding:6px 8px;font-size:11px}
+.track .info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+#searchResults:empty{display:none}
+#searchResults .track{background:#211a35;border-color:#9b6cff35}
+#searchResults .search-caption{color:#bca5f4;font-size:11px;padding:4px 3px}
+
+
+.artist-section{margin:22px 0 28px}
+.artist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.artist-card{border:1px solid #ffffff14;background:linear-gradient(145deg,#2c2144,#171320);border-radius:17px;padding:13px;text-align:center;color:#f5efff;min-width:0}
+.artist-avatar{width:66px;height:66px;border-radius:50%;margin:0 auto 9px;display:grid;place-items:center;background:linear-gradient(140deg,#8558d6,#d16dbd);font-size:25px;font-weight:900;box-shadow:0 8px 25px #0005}
+.artist-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.artist-card small{display:block;color:#bdb0d0;margin-top:5px;font-size:10px}
+.artist-empty{color:#aaa0b8;font-size:12px;line-height:1.9;background:#ffffff08;border:1px dashed #ffffff20;border-radius:14px;padding:14px}
+.artist-overlay{position:fixed;inset:0;z-index:35;background:#080611ed;backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.artist-overlay.open{display:flex}
+.artist-panel{width:min(100%,520px);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#261b3b,#100e18);border:1px solid #ffffff20;border-radius:25px;padding:20px}
+.artist-panel-head{display:flex;justify-content:space-between;align-items:center}
+.artist-panel-head button{border:0;border-radius:10px;padding:8px 12px;background:#ffffff14;color:white}
+.artist-hero{text-align:center;padding:12px 0 18px}
+.artist-hero .artist-avatar{width:92px;height:92px;font-size:34px}
+.artist-hero h2{margin:8px 0 4px;font-size:21px}
+.artist-hero p{color:#bdb0d0;font-size:11px;margin:0}
+.artist-follow{border:0;border-radius:12px;padding:10px 20px;background:linear-gradient(110deg,#7546c9,#b95bc6);color:white;font-weight:800;margin-top:13px}
+.artist-track{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff12}
+.artist-track .artist-track-info{flex:1;min-width:0}
+.artist-track strong,.artist-track small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artist-track small{font-size:10px;color:#bdb0d0;margin-top:3px}
+.artist-track button{border:0;border-radius:10px;background:#ffffff12;color:white;padding:8px 11px}
+
+
+.profile-edit-form{margin-top:18px;text-align:right}
+.profile-edit-form label{display:block;color:#e8def6;font-size:12px;margin:12px 0 6px}
+.profile-edit-form input,.profile-edit-form textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff20;border-radius:11px;padding:11px;color:white;font:inherit;outline:none}
+.profile-edit-form textarea{resize:vertical;min-height:65px}
+.profile-avatar-picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.profile-avatar-picks button{width:42px;height:42px;border-radius:13px;border:1px solid #ffffff22;background:#ffffff10;font-size:22px}
+.profile-avatar-picks button.selected{border:2px solid #b78bff;background:#8053d855}
+.profile-save{width:100%;border:0;border-radius:12px;padding:12px;margin-top:14px;background:linear-gradient(110deg,#7546c9,#bd62c7);color:white;font:inherit;font-weight:800}
+.profile-edit-toggle{border:1px solid #ffffff20;background:#ffffff0c;color:#eee5fa;border-radius:11px;padding:10px 14px;margin-top:12px}
+
+
+.profile-photo-label{display:inline-flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff24;border-radius:11px;padding:9px 12px;color:#eee;font-size:12px;cursor:pointer;margin-top:8px}
+.profile-photo-label input{display:none}
+.account-big-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.profile-stats{display:flex;justify-content:center;gap:28px;margin:15px 0 8px}
+.profile-stat{display:flex;flex-direction:column;gap:3px;color:#bdb0d0;font-size:11px}
+.profile-stat strong{font-size:18px;color:#fff}
+.profile-local-note{font-size:10px;color:#988ba8;text-align:center;margin:5px 0 14px}
+.profile-playlists{margin-top:18px;text-align:right}
+.profile-playlists h3{font-size:13px;margin:0 0 10px;color:#eee}
+.profile-playlist-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-playlist-item{background:#ffffff0b;border:1px solid #ffffff14;border-radius:12px;padding:10px;min-width:0}
+.profile-playlist-item strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.profile-playlist-item small{color:#bdb0d0;font-size:10px}
+.profile-playlist-empty{color:#a99db6;font-size:11px;background:#ffffff08;border-radius:10px;padding:12px}
+
+
+/* AVORA v8.7 downloads */
+.downloads-section{margin:26px 0 30px;padding:15px;border:1px solid #ffffff14;border-radius:18px;background:linear-gradient(145deg,#211832,#12101d)}
+.download-tools{display:flex;gap:8px;margin:10px 0}
+.download-tools input{flex:1;min-width:0;background:#ffffff0c;border:1px solid #ffffff18;border-radius:11px;padding:10px;color:white;font:inherit;font-size:12px}
+.download-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #ffffff12}
+.download-row .info{flex:1;min-width:0}
+.download-row strong,.download-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.download-row strong{font-size:12px}.download-row small{font-size:10px;color:var(--muted);margin-top:3px}
+.download-row button{border:1px solid #ffffff18;background:#ffffff0d;color:#eee1ff;border-radius:9px;padding:7px 9px;font-size:11px}
+.download-count{font-size:11px;color:#c6a8ff}
+
+
+/* AVORA v8.8 settings & privacy */
+.settings-overlay{position:fixed;inset:0;background:#080610eF;z-index:140;display:none;align-items:flex-end;justify-content:center;padding:14px}
+.settings-overlay.open{display:flex}
+.settings-card{width:min(100%,520px);max-height:88vh;overflow:auto;background:linear-gradient(155deg,#211832,#11101a);border:1px solid #ffffff20;border-radius:22px;padding:18px;color:#fff;box-shadow:0 20px 70px #0009}
+.settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.settings-head h2{font-size:18px;margin:0}
+.settings-close{border:0;background:#ffffff12;color:white;border-radius:10px;width:34px;height:34px;font-size:22px}
+.settings-desc,.settings-note{font-size:11px;line-height:1.9;color:#bdb0d0}
+.settings-group{border-top:1px solid #ffffff16;padding:14px 0}
+.settings-group h3{font-size:13px;margin:0 0 10px;color:#e8d9ff}
+.settings-label{display:block;font-size:11px;color:#d7cbe4;margin:10px 0 6px}
+.settings-input{width:100%;box-sizing:border-box;background:#ffffff0d;border:1px solid #ffffff20;border-radius:11px;padding:12px;color:#fff;font:inherit;font-size:13px;direction:ltr;text-align:left}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.settings-row strong{display:block;font-size:12px}
+.settings-row small{display:block;color:#a99db6;font-size:10px;margin-top:4px;line-height:1.6}
+.settings-switch{width:44px;height:25px;accent-color:#a66bff;flex:none}
+.settings-save{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#8b45d8,#6131a9);color:white;font:inherit;font-weight:700;margin-top:8px}
+.settings-status{font-size:11px;color:#c9a8ff;min-height:18px;margin-top:8px}
+
+
+/* AVORA v8.9 catalog admin prototype */
+.admin-section{margin:18px 0;padding:16px;background:linear-gradient(145deg,#211832,#14111d);border:1px solid #ffffff20;border-radius:18px}
+.admin-section h2{font-size:16px;margin:0 0 7px}
+.admin-section .admin-hint{font-size:11px;line-height:1.8;color:#b9abc9;margin:0 0 12px}
+.admin-form{display:grid;gap:9px}
+.admin-form input,.admin-form select{width:100%;box-sizing:border-box;background:#ffffff0d;border:1px solid #ffffff20;border-radius:10px;padding:11px;color:#fff;font:inherit;font-size:12px}
+.admin-form select option{background:#211832;color:#fff}
+.admin-form button,.admin-open-btn{border:0;border-radius:11px;padding:11px 13px;background:linear-gradient(100deg,#8b45d8,#6131a9);color:#fff;font:inherit;font-weight:700}
+.admin-list{display:grid;gap:8px;margin-top:12px}
+.admin-track{display:flex;align-items:center;gap:9px;background:#ffffff0a;border:1px solid #ffffff12;padding:9px;border-radius:12px}
+.admin-track .admin-track-info{flex:1;min-width:0}
+.admin-track strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-track small{display:block;color:#a99db6;font-size:10px;margin-top:3px}
+.admin-track button{border:0;border-radius:8px;background:#ffffff12;color:#fff;padding:7px 9px}
+.admin-open-btn{width:100%;margin-top:9px}
+.admin-status{font-size:11px;color:#c9a8ff;min-height:18px;margin-top:8px}
+
+
+/* AVORA v9.0 messaging prototype */
+.messages-section{margin:22px 0 30px;padding:15px;background:linear-gradient(145deg,#211832,#14111d);border:1px solid #ffffff20;border-radius:18px;scroll-margin-top:16px}
+.messages-section .section-head{margin:0 0 8px}
+.messages-note{font-size:10px;line-height:1.9;color:#b9abc9;margin:0 0 12px}
+.message-start{display:flex;gap:8px;margin:10px 0}
+.message-start input{flex:1;min-width:0;background:#ffffff0d;border:1px solid #ffffff20;border-radius:10px;padding:11px;color:#fff;font:inherit;font-size:12px}
+.message-start button,.chat-send{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(100deg,#8b45d8,#6131a9);color:white;font:inherit;font-weight:700}
+.message-threads{display:grid;gap:8px}
+.message-thread{display:flex;align-items:center;gap:10px;padding:10px;border-radius:13px;background:#ffffff0a;border:1px solid #ffffff12;color:white;text-align:right;width:100%}
+.message-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#8558d6,#d16dbd);font-size:19px;flex:none}
+.message-thread-info{flex:1;min-width:0}
+.message-thread-info strong,.message-thread-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.message-thread-info strong{font-size:12px}
+.message-thread-info small{font-size:10px;color:#bdb0d0;margin-top:4px}
+.message-unread{font-size:10px;color:#d9b8ff}
+.chat-overlay{position:fixed;inset:0;z-index:150;background:#080610ed;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.chat-overlay.open{display:flex}
+.chat-panel{width:min(100%,520px);height:min(82vh,700px);display:flex;flex-direction:column;background:linear-gradient(155deg,#211832,#11101a);border:1px solid #ffffff20;border-radius:22px;padding:14px;color:#fff}
+.chat-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff18;padding-bottom:10px}
+.chat-head-info{flex:1;min-width:0}
+.chat-head-info strong,.chat-head-info small{display:block}
+.chat-head-info strong{font-size:13px}
+.chat-head-info small{font-size:10px;color:#bdb0d0;margin-top:3px}
+.chat-head button{border:0;background:#ffffff12;color:white;border-radius:9px;padding:8px 10px}
+.chat-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:13px 2px}
+.chat-bubble{max-width:82%;padding:9px 11px;border-radius:14px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-start;background:#7546c9}
+.chat-bubble.theirs{align-self:flex-end;background:#ffffff14}
+.chat-bubble time{display:block;font-size:9px;opacity:.65;margin-top:3px}
+.chat-compose{display:flex;gap:7px;border-top:1px solid #ffffff18;padding-top:10px}
+.chat-compose input{flex:1;min-width:0;background:#ffffff0d;border:1px solid #ffffff20;border-radius:11px;padding:11px;color:white;font:inherit;font-size:12px}
+.chat-compose button{border:0;border-radius:11px;background:#8952cf;color:white;padding:0 14px;font-size:18px}
+.chat-empty{font-size:11px;color:#aaa0b8;text-align:center;padding:15px;background:#ffffff08;border-radius:12px}
+
+
+/* AVORA v9.1 community profiles and follow prototype */
+.community-section{margin:20px 0;padding:15px;background:linear-gradient(145deg,#211832,#14111d);border:1px solid #ffffff20;border-radius:18px;scroll-margin-top:16px}
+.community-section h2{font-size:16px;margin:0}
+.community-note{font-size:10px;line-height:1.9;color:#b9abc9;margin:7px 0 12px}
+.community-search{width:100%;box-sizing:border-box;background:#ffffff0d;border:1px solid #ffffff20;border-radius:11px;padding:11px;color:#fff;font:inherit;font-size:12px;margin:8px 0 12px}
+.community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.community-card{background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:11px;text-align:center;min-width:0}
+.community-avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(140deg,#8558d6,#d16dbd);font-size:26px;overflow:hidden}
+.community-avatar img{width:100%;height:100%;object-fit:cover}
+.community-card strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-card small{display:block;color:#bdb0d0;font-size:10px;margin:4px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-card button{border:1px solid #ffffff20;border-radius:9px;padding:7px 10px;background:#ffffff10;color:#fff;font:inherit;font-size:10px}
+.community-card button.following{background:#7546c9;border-color:#9468d8}
+.community-empty{grid-column:1/-1;text-align:center;padding:15px;color:#a99db6;background:#ffffff08;border-radius:11px;font-size:11px}
+.user-profile-overlay{position:fixed;inset:0;z-index:145;background:#080610ed;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.user-profile-overlay.open{display:flex}
+.user-profile-card{width:min(100%,500px);background:linear-gradient(155deg,#211832,#11101a);border:1px solid #ffffff20;border-radius:22px;padding:18px;color:#fff;text-align:center}
+.user-profile-card .community-avatar{width:76px;height:76px;font-size:34px}
+.user-profile-card h3{margin:7px 0 4px;font-size:17px}
+.user-profile-card p{font-size:11px;color:#c1b4d0;line-height:1.8}
+.user-profile-actions{display:flex;gap:8px;margin-top:14px}
+.user-profile-actions button{flex:1;border:0;border-radius:11px;padding:11px;background:#ffffff14;color:white;font:inherit}
+.user-profile-actions .primary{background:linear-gradient(100deg,#8b45d8,#6131a9)}
+
+
+/* AVORA v9.2 online foundation setup */
+.online-setup{border:1px solid #8e63d755;background:linear-gradient(145deg,#24183a,#171321);border-radius:15px;padding:13px;margin:12px 0}
+.online-setup h3{font-size:13px;margin:0 0 7px;color:#e8d9ff}
+.online-setup p{font-size:10px;line-height:1.9;color:#bdb0d0;margin:6px 0 10px}
+.online-setup label{display:block;font-size:11px;color:#e4d9f4;margin:9px 0 5px}
+.online-setup input{width:100%;box-sizing:border-box;background:#ffffff0d;border:1px solid #ffffff20;border-radius:10px;padding:11px;color:#fff;font:inherit;font-size:12px;direction:ltr;text-align:left}
+.online-actions{display:flex;gap:8px;margin-top:10px}
+.online-actions button{flex:1;border:0;border-radius:10px;padding:10px;background:linear-gradient(100deg,#8b45d8,#6131a9);color:#fff;font:inherit;font-size:11px;font-weight:700}
+.online-actions button.secondary{background:#ffffff12;border:1px solid #ffffff20}
+.online-status{font-size:11px;line-height:1.8;color:#d4b8ff;margin-top:8px;min-height:18px}
+
+</style>
+</head>
+<body>
+<header><div><div class="logo">AVORA</div><div class="tag">FEEL EVERY BEAT</div></div><div class="header-tools"><button aria-label="تنظیمات" id="settingsOpen">⚙</button><button aria-label="اعلان‌ها" onclick="alert('فعلاً اعلان جدیدی نداری.')">♧</button><button class="avatar account-btn" id="accountOpen" aria-label="حساب کاربری">A</button></div></header>
+<main>
+<div class="hello">موسیقیِ حالِ تو 🎧</div><p class="sub">هر لحظه، یک حس؛ هر حس، یک آهنگ.</p>
+
+<div class="quick-grid">
+  <button class="quick-tile" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>اخیراً شنیده‌شده</span><span class="quick-icon">◷</span></button>
+  <button class="quick-tile" onclick="document.getElementById('favBtn').click();document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>آهنگ‌های لایک‌شده</span><span class="quick-icon">♥</span></button>
+  <button class="quick-tile" onclick="alert('بخش هنرمندان دنبال‌شده در بروزرسانی بعدی فعال می‌شود.')"><span>هنرمندان دنبال‌شده</span><span class="quick-icon">♫</span></button>
+  <button class="quick-tile" onclick="document.getElementById('playlists').scrollIntoView({behavior:'smooth'})"><span>پلی‌لیست‌های من</span><span class="quick-icon">☷</span></button>
+</div>
+<section class="home-section">
+  <div class="home-section-head"><h2>ملودیفای ریلز</h2><button onclick="alert('ویدیوهای کوتاه موسیقی در نسخه آنلاین اضافه می‌شوند.')">دیدن همه ‹</button></div>
+  <div class="reel-row">
+    <div class="reel"><span>لحظه‌های موسیقی</span></div><div class="reel"><span>طبیعت و آرامش</span></div><div class="reel"><span>خاطره‌بازی</span></div><div class="reel"><span>وایب شبانه</span></div><div class="reel"><span>ریتم روز</span></div>
+  </div>
+</section>
+<section class="home-section">
+  <div class="home-section-head"><h2>پلی‌لیست‌های پیشنهادی</h2><button onclick="document.getElementById('playlists').scrollIntoView({behavior:'smooth'})">دیدن همه ‹</button></div>
+  <div class="theme-row">
+    <div class="theme-card" data-symbol="♫"><b>نوستالژی</b><small>Old memories</small></div>
+    <div class="theme-card" data-symbol="♬"><b>رقص و پارتی</b><small>Party vibes</small></div>
+    <div class="theme-card" data-symbol="♪"><b>پاپ</b><small>Pop hits</small></div>
+    <div class="theme-card" data-symbol="☾"><b>آخر شب</b><small>Late night</small></div>
+    <div class="theme-card" data-symbol="✦"><b>چیل</b><small>Relax & chill</small></div>
+  </div>
+</section>
+
+<div class="search">⌕ <input id="search" placeholder="اسم آهنگ، خواننده یا سبک رو جست‌وجو کن..."></div>
+<div id="searchResults" class="tracklist" style="margin-top:-12px;margin-bottom:18px"></div>
+<section class="hero"><div class="eyebrow">YOUR SOUNDTRACK</div><h2>حالِ امروزت رو پخش کن</h2><p>موسیقی‌ای که دقیقاً به لحظه‌ات میاد.</p><button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">رفتن به کتابخانه</button></section>
+<div class="section-head"><h2>سبک‌ها</h2><span class="small">GENRES</span></div>
+<div class="filters" id="genres">
+<button class="chip active" data-genre="همه">همه</button><button class="chip" data-genre="پاپ">پاپ</button><button class="chip" data-genre="رپ">رپ</button><button class="chip" data-genre="هیپ‌هاپ">هیپ‌هاپ</button><button class="chip" data-genre="راک">راک</button><button class="chip" data-genre="R&B">R&amp;B</button><button class="chip" data-genre="الکترونیک">الکترونیک</button><button class="chip" data-genre="سنتی">سنتی</button><button class="chip" data-genre="کلاسیک">کلاسیک</button>
+</div>
+<div class="section-head"><h2>با حال‌وهوات انتخاب کن</h2><span class="small">MOOD MIX</span></div>
+<div class="moods">
+<div class="mood" onclick="moodSearch('نوستالژی')">🌙 نوستالژی<span>Nostalgia · خاطره‌باز</span></div>
+<div class="mood" onclick="moodSearch('شب')">🌌 آخر شب<span>Late Night · آرام و عمیق</span></div>
+<div class="mood" onclick="moodSearch('چیل')">☁️ چیل<span>Chill · ریلکس</span></div>
+<div class="mood" onclick="moodSearch('وایب')">✨ وایب خوب<span>Good Vibes · انرژی مثبت</span></div>
+</div>
+
+<div class="section-head"><h2>موسیقی از هرجا</h2><span class="small">EXPLORE</span></div>
+<div class="filters">
+  <button class="chip active" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">🇮🇷 ایران</button>
+  <button class="chip" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">🌍 جهان</button>
+  <button class="chip" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">🇹🇷 ترکیه</button>
+</div>
+
+
+<section class="artist-section">
+  <div class="section-head"><h2>هنرمندان</h2><span class="small">ARTISTS</span></div>
+  <div id="artistGrid" class="artist-grid">
+    <div class="artist-empty">وقتی برای آهنگ‌ها نام خواننده ثبت کنی، صفحه هنرمندان اینجا ساخته می‌شود.</div>
+  </div>
+  <div class="section-head" style="margin-top:20px"><h2>هنرمندان دنبال‌شده</h2><span class="small">FOLLOWING</span></div>
+  <div id="followedArtists" class="artist-grid">
+    <div class="artist-empty">هنوز هنرمندی دنبال نکردی.</div>
+  </div>
+</section>
+
+
+
+<section class="community-section" id="communitySection">
+ <div class="section-head"><h2>جامعه AVORA ✨</h2><span class="small">DISCOVER PEOPLE</span></div>
+ <p class="community-note">پروفایل‌های نمونه برای آزمایش دنبال‌کردن کاربران. این حساب‌ها واقعی نیستند و دنبال‌کردن فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p>
+ <input class="community-search" id="communitySearch" type="search" placeholder="جست‌وجوی نام یا سلیقه موسیقی..." aria-label="جست‌وجوی کاربران">
+ <div class="community-grid" id="communityGrid"></div>
+</section>
+
+<section class="messages-section" id="messagesSection">
+  <div class="section-head"><h2>پیام‌ها 💬</h2><span class="small">MESSAGES</span></div>
+  <p class="messages-note">اینجا پیش‌نمایش پیام‌رسان AVORA است. پیام‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند و برای شخص دیگری ارسال نمی‌شوند؛ ارسال واقعی در نسخه آنلاین فعال خواهد شد.</p>
+  <div class="message-start">
+    <input id="newChatName" maxlength="30" placeholder="نام کاربری مخاطب..." aria-label="نام کاربری مخاطب">
+    <button id="newChatBtn" type="button">＋ گفت‌وگو</button>
+  </div>
+  <div class="message-threads" id="messageThreads"><div class="chat-empty">هنوز گفت‌وگویی نداری. برای ساخت گفت‌وگوی آزمایشی، نام کاربری وارد کن.</div></div>
+</section>
+
+<div class="section-head"><h2>پلی‌لیست‌های من</h2><span class="small">YOUR COLLECTIONS</span></div>
+<div class="playlist-create">
+  <input id="playlistName" maxlength="28" placeholder="اسم پلی‌لیست جدید..." />
+  <select id="playlistEmoji" aria-label="ایموجی کاور"><option>🎧</option><option>🌙</option><option>💜</option><option>🔥</option><option>🥀</option><option>☁️</option><option>✨</option><option>🌧️</option></select>
+  <button id="createPlaylist">＋ ساخت</button>
+</div>
+<div class="playlist-grid" id="playlists"><div class="empty">هنوز پلی‌لیستی نساختی.</div></div>
+<section class="downloads-section" id="downloads">
+ <div class="section-head" style="margin-top:0"><h2>دانلودهای من</h2><span class="download-count" id="downloadCount">۰ آهنگ</span></div>
+ <p class="sub" style="margin-bottom:8px">آهنگ‌هایی که برای دانلود انتخاب کردی اینجا جمع می‌شن.</p>
+ <div class="download-tools"><input id="downloadSearch" type="search" placeholder="جست‌وجو در دانلودها..."></div>
+ <div id="downloadList"><div class="empty">هنوز آهنگی به دانلودها اضافه نکردی.</div></div>
+</section>
+<p class="sub">برای ثبت نام خواننده و سبک هر آهنگ، دکمهٔ ✎ کنار آن را بزن.</p>
+<section class="admin-section" id="adminCatalog">
+  <h2>پنل مدیریت کاتالوگ</h2>
+  <p class="admin-hint">پیش‌نمایش پنل مدیر AVORA؛ آهنگ‌ها را از کتابخانه همین دستگاه به فهرست کاتالوگ آزمایشی اضافه کن. این فهرست هنوز آنلاین و مشترک نیست.</p>
+  <div class="admin-form">
+    <select id="adminSongSelect" aria-label="انتخاب آهنگ از کتابخانه"><option value="">انتخاب آهنگ از کتابخانهٔ من</option></select>
+    <input id="adminCountry" type="text" placeholder="کشور (مثلاً ایران، آمریکا، ترکیه)">
+    <input id="adminGenre" type="text" placeholder="سبک (مثلاً پاپ، رپ، راک)">
+    <button id="adminAddTrack" type="button">＋ افزودن به کاتالوگ آزمایشی</button>
+  </div>
+  <div class="admin-status" id="adminStatus" role="status"></div>
+  <div class="admin-list" id="adminCatalogList"><div class="empty">هنوز آهنگی به کاتالوگ آزمایشی اضافه نشده.</div></div>
+</section>
+
+<div class="section-head" id="library"><h2>کتابخانهٔ من</h2><span class="small" id="count">۰ آهنگ</span></div>
+<div class="filters"><button class="chip active" id="allBtn">همه آهنگ‌ها</button><button class="chip" id="favBtn">♥ علاقه‌مندی‌ها</button></div>
+<section class="recent-wrap"><div class="section-head"><h2>اخیراً گوش دادی</h2><span class="small">RECENTLY PLAYED</span></div><div id="recentTracks"><div class="empty">هنوز آهنگی پخش نکردی.</div></div></section>
+<div class="tracklist" id="tracks"><div class="empty">هنوز آهنگی اضافه نکردی. آهنگ‌های گوشی‌ات رو وارد کن.</div></div>
+<button class="import" id="importBtn">＋ انتخاب آهنگ از گوشی</button>
+<input id="files" type="file" accept="audio/*" multiple hidden>
+<footer>AVORA · Your music, your moments</footer>
+</main>
+<div class="player"><div class="player-inner"><div class="now"><div class="cover">♫</div><div class="info"><strong id="playingTitle">هنوز آهنگی پخش نشده</strong><small id="playingArtist">یک آهنگ از کتابخانه انتخاب کن</small></div><div class="controls"><button id="prev">⏮</button><button class="play" id="play">▶</button><button id="next">⏭</button></div></div><div class="progress"><div class="bar" id="bar"></div></div></div></div>
+
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
+  <button onclick="document.getElementById('accountOpen').click()"><span>♙</span>پروفایل</button>
+  <button onclick="document.getElementById('playlists').scrollIntoView({behavior:'smooth'})"><span>☷</span>پلی‌لیست‌ها</button>
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>▦</span>خانه</button>
+  <button onclick="document.getElementById('search').focus();window.scrollTo({top:0,behavior:'smooth'})"><span>⌕</span>جست‌وجو</button>
+  <button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>♫</span>کتابخانه</button>
+  <button onclick="document.getElementById('downloads').scrollIntoView({behavior:'smooth'})"><span>⇩</span>دانلودها</button>
+  <button id="messagesNav" onclick="document.getElementById('messagesSection').scrollIntoView({behavior:'smooth'})"><span>✉</span>پیام‌ها</button>
+</nav>
+
+
+
+
+<div class="user-profile-overlay" id="userProfileOverlay" aria-hidden="true">
+ <section class="user-profile-card" role="dialog" aria-modal="true" aria-labelledby="publicUserName">
+  <div class="community-avatar" id="publicUserAvatar">♫</div>
+  <h3 id="publicUserName">کاربر AVORA</h3>
+  <small id="publicUserHandle" style="color:#bdb0d0"></small>
+  <p id="publicUserBio"></p>
+  <div class="profile-stats">
+   <div class="profile-stat"><strong id="publicFollowerCount">۰</strong>دنبال‌کننده</div>
+   <div class="profile-stat"><strong id="publicFollowingCount">۰</strong>دنبال‌شونده</div>
+  </div>
+  <div class="user-profile-actions">
+   <button id="publicFollowBtn" class="primary" type="button">＋ دنبال کردن</button>
+   <button id="publicMessageBtn" type="button">پیام</button>
+  </div>
+  <button id="publicProfileClose" class="profile-edit-toggle" type="button">بستن</button>
+ </section>
+</div>
+
+<div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+ <section class="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chatContactName">
+  <div class="chat-head">
+   <div class="message-avatar">♫</div>
+   <div class="chat-head-info"><strong id="chatContactName">گفت‌وگو</strong><small>گفت‌وگوی آزمایشی · محلی</small></div>
+   <button id="chatDelete" type="button" title="حذف گفت‌وگو">حذف</button>
+   <button id="chatClose" type="button">×</button>
+  </div>
+  <div class="chat-log" id="chatLog"></div>
+  <form class="chat-compose" id="chatCompose">
+   <input id="chatInput" maxlength="1000" autocomplete="off" placeholder="پیامت رو بنویس..." aria-label="متن پیام">
+   <button type="submit" aria-label="ثبت پیام">➤</button>
+  </form>
+ </section>
+</div>
+
+<div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+  <section class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-head"><h2 id="settingsTitle">تنظیمات و حریم خصوصی</h2><button class="settings-close" id="settingsClose" aria-label="بستن">×</button></div>
+    <p class="settings-desc">اطلاعات این بخش فعلاً فقط در همین مرورگر ذخیره می‌شود. برای تغییر واقعی حساب و اعمال حریم خصوصی در همه دستگاه‌ها، نسخه آنلاین به سرور امن نیاز دارد.</p>
+    <form id="settingsForm">
+      <div class="settings-group">
+        <h3>اطلاعات ایمیل</h3>
+        <label class="settings-label" for="settingsAccountEmail">ایمیل حساب</label>
+        <input class="settings-input" id="settingsAccountEmail" type="email" placeholder="name@example.com" autocomplete="email">
+        <label class="settings-label" for="settingsRecoveryEmail">ایمیل بازیابی</label>
+        <input class="settings-input" id="settingsRecoveryEmail" type="email" placeholder="recovery@example.com" autocomplete="email">
+        <p class="settings-note">در این نسخه، ایمیل‌ها تأیید نمی‌شوند. اگر با شماره موبایل وارد شده باشی، ایمیل حساب به‌عنوان ایمیل تماس ذخیره می‌شود و روش ورودت تغییر نمی‌کند.</p>
+      </div>
+
+      <div class="online-setup">
+        <h3>اتصال به سرور آنلاین AVORA ☁️</h3>
+        <p>این اولین مرحله اتصال AVORA به پایگاه داده آنلاین است. آدرس پروژه و کلید عمومی (anon/publishable) را از تنظیمات پروژه Supabase وارد کن. این بخش کلید را فقط روی همین دستگاه نگه می‌دارد.</p>
+        <label for="supabaseUrl">Project URL</label>
+        <input id="supabaseUrl" type="url" inputmode="url" placeholder="https://your-project.supabase.co" autocomplete="off">
+        <label for="supabaseAnonKey">کلید عمومی پروژه (anon / publishable)</label>
+        <input id="supabaseAnonKey" type="password" placeholder="کلید عمومی پروژه را وارد کن" autocomplete="off">
+        <div class="online-actions">
+          <button type="button" id="supabaseTestBtn">بررسی اتصال</button>
+          <button type="button" class="secondary" id="supabaseClearBtn">پاک کردن</button>
+        </div>
+        <div class="online-status" id="supabaseStatus" role="status">هنوز پروژه‌ای متصل نشده است.</div>
+        <p>فقط کلید عمومی را استفاده کن. هرگز کلید service_role یا رمز عبور حساب Supabase را در این قسمت وارد نکن. برای فعال‌سازی امن کاربران، بعداً باید جدول‌ها و قوانین دسترسی RLS هم ساخته شوند.</p>
+      </div>
+      <div class="settings-group">
+        <h3>حریم خصوصی</h3>
+        <div class="settings-row"><div><strong>پروفایل خصوصی</strong><small>ترجیح می‌دهی پروفایلت در نسخه آنلاین خصوصی باشد.</small></div><input class="settings-switch" id="settingsPrivate" type="checkbox"></div>
+        <div class="settings-row"><div><strong>نمایش فعالیت شنیداری</strong><small>اجازه نمایش آهنگ‌هایی که گوش می‌دهی به دیگران در نسخه آنلاین.</small></div><input class="settings-switch" id="settingsListening" type="checkbox" checked></div>
+        <p class="settings-note">این گزینه‌ها در نسخه فعلی فقط ذخیره می‌شوند و هنوز دسترسی دیگران را کنترل نمی‌کنند.</p>
+      </div>
+      <button class="settings-save" type="submit">ذخیره تنظیمات</button>
+      <div class="settings-status" id="settingsStatus" role="status"></div>
+    </form>
+  </section>
+</div>
+
+<div class="full-player" id="fullPlayer" aria-hidden="true">
+  <div class="fp-top"><button id="closeFull" aria-label="بستن">⌄</button><div class="fp-label">NOW PLAYING · AVORA</div><button id="repeatBtn" aria-label="تکرار">↻</button></div>
+  <div>
+    <div class="fp-art"><div class="fp-note">♫</div></div>
+    <div class="fp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fp-meta"><h2 id="fpTitle">هنوز آهنگی پخش نشده</h2><p id="fpArtist">کتابخانهٔ شخصی</p></div>
+    <div class="fp-progress"><input id="seek" type="range" min="0" max="1000" value="0"><div class="fp-times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+    <div class="fp-controls"><button id="fpPrev">⏮</button><button class="big-play" id="fpPlay">▶</button><button id="fpNext">⏭</button></div>
+  </div>
+  <div class="fp-bottom"><div class="fp-actions"><button id="fpFav">♡</button><button id="fpShuffle">⤨</button><button id="fpDownload" title="دانلود آهنگ">⇩</button></div><label>صدا <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label><button class="queue-toggle" id="queueToggle">☷ صف پخش (۰)</button></div><div class="queue-panel" id="queuePanel"><div class="queue-head"><strong>صف پخش بعدی</strong><button class="queue-toggle" id="clearQueue">پاک کردن صف</button></div><div class="queue-list" id="queueList"></div></div>
+</div>
+
+<div class="account-overlay" id="accountOverlay" aria-hidden="true">
+  <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="account-head"><h2 id="accountTitle">حساب AVORA</h2><button class="account-close" id="accountClose" aria-label="بستن">×</button></div>
+    <div id="accountFormView">
+      <p class="account-intro">با ایمیلت یک پروفایل محلی برای AVORA بساز تا تجربه‌ات روی همین دستگاه به نام خودت نمایش داده شود.</p>
+      <div class="account-tabs"><button type="button" id="loginTab" class="active">ورود</button><button type="button" id="signupTab">ساخت حساب</button></div>
+      <div class="account-methods"><button type="button" id="emailMethod" class="active">با ایمیل</button><button type="button" id="phoneMethod">با شماره موبایل</button></div>
+      <form id="accountForm">
+        <div id="emailField"><label class="account-field" for="accountEmail">ایمیل</label><input class="account-input" id="accountEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
+        <div id="phoneField" hidden><label class="account-field" for="accountPhone">شماره موبایل با کد کشور</label><input class="account-input" id="accountPhone" type="tel" inputmode="tel" placeholder="+989123456789" autocomplete="tel" dir="ltr"></div>
+        <label class="account-field" for="accountPassword">رمز عبور (فقط برای نمایش آزمایشی)</label>
+        <input class="account-input" id="accountPassword" type="password" placeholder="حداقل ۸ نویسه" minlength="8" autocomplete="current-password" required>
+        <button class="account-submit" id="accountSubmit" type="submit">ورود به AVORA</button>
+        <div class="account-status" id="accountStatus" role="status"></div>
+      </form>
+      <p class="account-note">توجه: ورود ایمیلی و شماره‌ای در این نسخه نمایشی است. کد تأیید پیامکی/ایمیلی واقعی و ساخت حساب امن به سرور و سرویس ارسال کد نیاز دارد. رمز عبور ذخیره یا ارسال نمی‌شود.</p>
+    </div>
+    <div id="accountProfileView" hidden>
+      <div class="account-profile"><div class="account-big-avatar" id="profileAvatar">A</div><strong id="profileName">کاربر AVORA</strong><small id="profileEmail"></small><p id="profileBio" class="account-note"></p>
+      <button class="profile-edit-toggle" id="profileEditToggle" type="button">✎ ویرایش پروفایل</button>
+      <button class="profile-edit-toggle" id="shareProfileBtn" type="button">↗ اشتراک‌گذاری پروفایل</button>
+      <button class="profile-edit-toggle" id="profileSettingsBtn" type="button">⚙ تنظیمات و حریم خصوصی</button>
+      <button class="profile-edit-toggle" id="adminPanelJump" type="button">♫ پنل مدیریت کاتالوگ</button>
+      <button class="profile-edit-toggle" id="communityJumpBtn" type="button">✦ پیدا کردن کاربران</button>
+      <div class="profile-stats">
+        <div class="profile-stat"><strong id="profileFollowerCount">۰</strong>دنبال‌کننده</div>
+        <div class="profile-stat"><strong id="profileFollowingCount">۰</strong>دنبال‌شونده</div>
+      </div>
+      <div class="profile-local-note">آمار دنبال‌کننده‌ها در نسخه آنلاین فعال می‌شود.</div>
+      <div class="profile-playlists"><h3>پلی‌لیست‌های من</h3><div class="profile-playlist-list" id="profilePlaylistList"></div></div>
+      <button class="account-secondary" id="accountLogout">خروج از پروفایل</button></div>
+      <form class="profile-edit-form" id="profileEditForm" hidden>
+        <label for="profileNameInput">نام نمایشی</label><input id="profileNameInput" maxlength="30" placeholder="مثلاً آرمان">
+        <label>عکس پروفایل</label><label class="profile-photo-label">📷 انتخاب عکس از گالری<input id="profilePhotoInput" type="file" accept="image/*"></label><label>یا انتخاب آواتار</label><div class="profile-avatar-picks" id="profileAvatarPicks">
+          <button type="button" data-avatar="🎧">🎧</button><button type="button" data-avatar="🎵">🎵</button><button type="button" data-avatar="🌙">🌙</button><button type="button" data-avatar="⭐">⭐</button><button type="button" data-avatar="🦋">🦋</button><button type="button" data-avatar="🎤">🎤</button>
+        </div>
+        <label for="profileBioInput">درباره من</label><textarea id="profileBioInput" maxlength="100" placeholder="چند کلمه درباره سلیقه موسیقی‌ات..."></textarea>
+        <button class="profile-save" type="submit">ذخیره پروفایل</button>
+      </form>
+      <p class="account-note">این پروفایل فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p>
+    </div>
+  </section>
+</div>
+
+
+<div class="artist-overlay" id="artistOverlay" aria-hidden="true">
+  <section class="artist-panel" role="dialog" aria-modal="true" aria-labelledby="artistDetailName">
+    <div class="artist-panel-head"><span class="small">AVORA ARTIST</span><button id="artistClose" type="button">بستن ×</button></div>
+    <div class="artist-hero">
+      <div class="artist-avatar" id="artistDetailAvatar">♫</div>
+      <h2 id="artistDetailName"></h2>
+      <p id="artistDetailStats"></p>
+      <button class="artist-follow" id="artistFollowBtn" type="button">＋ دنبال کردن</button>
+    </div>
+    <h3 style="font-size:14px">آهنگ‌های این هنرمند</h3>
+    <div id="artistDetailTracks"></div>
+  </section>
+</div>
+
+<audio id="audio"></audio>
+<script>
+const DB='avora-v2-db', STORE='songs';let songs=[],current=-1,favorites=new Set(),onlyFav=false,genre='همه',playingUrl=null,playlists=[],activePlaylist=null;
+const audio=document.getElementById('audio'),trackBox=document.getElementById('tracks');
+let repeatOne=false,shuffleMode=false,playQueue=[];
+let downloadedIds=[];
+try{downloadedIds=JSON.parse(localStorage.getItem('avora-downloads')||'[]')}catch(e){downloadedIds=[]}
+function saveDownloadedIds(){try{localStorage.setItem('avora-downloads',JSON.stringify(downloadedIds))}catch(e){}}
+function renderDownloads(){
+ const box=document.getElementById('downloadList');if(!box)return;
+ const q=(document.getElementById('downloadSearch')?.value||'').trim().toLocaleLowerCase();
+ const available=downloadedIds.map(id=>songs.find(song=>String(song.id)===String(id))).filter(Boolean);
+ document.getElementById('downloadCount').textContent=available.length+' آهنگ';
+ const list=available.filter(song=>[song.name,song.artist||'',song.genre||''].some(v=>String(v).toLocaleLowerCase().includes(q)));
+ box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="empty">'+(available.length?'نتیجه‌ای پیدا نشد.':'هنوز آهنگی به دانلودها اضافه نکردی. از دکمه ⇩ کنار آهنگ‌ها استفاده کن.')+'</div>';return}
+ list.forEach(song=>{
+  const row=document.createElement('div');row.className='download-row';
+  const cover=document.createElement('div');cover.className='cover';cover.textContent='♫';
+  const info=document.createElement('div');info.className='info';
+  const title=document.createElement('strong');title.textContent=song.name;
+  const sub=document.createElement('small');sub.textContent=(song.artist||'هنرمند نامشخص')+' · '+(song.genre||'سبک نامشخص');
+  info.append(title,sub);
+  const play=document.createElement('button');play.textContent='▶';play.title='پخش';play.onclick=()=>playSong(songs.findIndex(x=>String(x.id)===String(song.id)));
+  const save=document.createElement('button');save.textContent='⇩';save.title='ذخیره فایل روی گوشی';save.onclick=()=>downloadSong(song);
+  const removeBtn=document.createElement('button');removeBtn.textContent='×';removeBtn.title='حذف از فهرست دانلودها';removeBtn.onclick=()=>{downloadedIds=downloadedIds.filter(id=>String(id)!==String(song.id));saveDownloadedIds();renderDownloads()};
+  row.append(cover,info,play,save,removeBtn);box.appendChild(row);
+ });
+}
+try{playQueue=JSON.parse(localStorage.getItem('avora-play-queue')||'[]')}catch(e){playQueue=[]}
+function saveQueue(){try{localStorage.setItem('avora-play-queue',JSON.stringify(playQueue))}catch(e){}}
+function queueSong(id){if(!songs.some(x=>String(x.id)===String(id)))return;if(!playQueue.some(x=>String(x)===String(id)))playQueue.push(id);saveQueue();renderQueue();document.getElementById('queuePanel').classList.add('open')}
+function renderQueue(){const box=document.getElementById('queueList');if(!box)return;playQueue=playQueue.filter(id=>songs.some(x=>String(x.id)===String(id)));saveQueue();box.innerHTML='';playQueue.forEach((id,index)=>{const song=songs.find(x=>String(x.id)===String(id));if(!song)return;const row=document.createElement('div');row.className='queue-row';const label=document.createElement('span');label.textContent=(index+1)+'. '+song.name;const play=document.createElement('button');play.textContent='▶';play.onclick=()=>{playQueue=playQueue.filter(x=>String(x)!==String(id));saveQueue();playSong(songs.findIndex(x=>String(x.id)===String(id)));renderQueue()};const remove=document.createElement('button');remove.textContent='×';remove.onclick=()=>{playQueue.splice(index,1);saveQueue();renderQueue()};row.append(label,play,remove);box.appendChild(row)});if(!playQueue.length)box.innerHTML='<div class="empty">صف پخش خالی است. از کنار آهنگ‌ها گزینهٔ «+ صف» را بزن.</div>';document.getElementById('queueToggle').textContent='☷ صف پخش ('+playQueue.length+')'}
+function playNext(){if(playQueue.length){const id=playQueue.shift();saveQueue();renderQueue();const i=songs.findIndex(x=>String(x.id)===String(id));if(i>=0){playSong(i);return}}if(songs.length)playSong(shuffleMode?Math.floor(Math.random()*songs.length):(current+1)%songs.length)}
+function dbOpen(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function load(){try{let db=await dbOpen(),tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>{songs=r.result||[];render();renderQueue();renderDownloads();refreshAdminSongOptions();renderAdminCatalog()}}catch(e){trackBox.innerHTML='<div class="empty">مرورگر اجازهٔ ذخیره‌سازی نداد.</div>'}}
+async function save(song){let db=await dbOpen();return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(song);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function remove(id){let db=await dbOpen();let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=()=>{songs=songs.filter(s=>s.id!==id);favorites.delete(id);render();renderQueue()}}
+function savePlaylists(){try{localStorage.setItem('avora-v3-playlists',JSON.stringify(playlists))}catch(e){}}
+function renderPlaylists(){
+ const box=document.getElementById('playlists');box.innerHTML='';
+ if(!playlists.length){box.innerHTML='<div class="empty">هنوز پلی‌لیستی نساختی. از بالا اولین مجموعه‌ات رو بساز.</div>';return}
+ playlists.forEach(pl=>{
+  const card=document.createElement('div');card.className='playlist-card'+(activePlaylist===pl.id?' selected':'');
+  const count=pl.songIds.length;
+  card.innerHTML='<div class="pl-actions"><button title="حذف پلی‌لیست">×</button></div><div class="emoji"></div><strong></strong><small></small>';
+  card.querySelector('.emoji').textContent=pl.emoji;
+  card.querySelector('strong').textContent=pl.name;
+  card.querySelector('small').textContent=count+' آهنگ · برای دیدن بزن';
+  card.querySelector('button').onclick=(ev)=>{ev.stopPropagation();if(confirm('این پلی‌لیست حذف شود؟')){playlists=playlists.filter(x=>x.id!==pl.id);if(activePlaylist===pl.id)activePlaylist=null;savePlaylists();renderPlaylists();renderPlaylistDetail()}};
+  card.onclick=()=>{activePlaylist=activePlaylist===pl.id?null:pl.id;renderPlaylists();renderPlaylistDetail()};
+  box.appendChild(card);
+ });
+}
+function renderPlaylistDetail(){
+ let old=document.getElementById('playlistDetail');if(old)old.remove();
+ if(!activePlaylist)return;
+ const pl=playlists.find(x=>x.id===activePlaylist);if(!pl)return;
+ const detail=document.createElement('div');detail.id='playlistDetail';detail.className='pl-detail';
+ const head=document.createElement('div');head.className='pl-detail-head';head.textContent=pl.emoji+'  '+pl.name;
+ const add=document.createElement('button');add.textContent='＋ افزودن آهنگ';add.onclick=()=>{if(!songs.length){alert('اول چند آهنگ به کتابخانه اضافه کن.');return}const choices=songs.filter(s=>!pl.songIds.includes(s.id));if(!choices.length){alert('همهٔ آهنگ‌ها در این پلی‌لیست هستند.');return}const names=choices.map((s,i)=>(i+1)+'. '+s.name).join('\\n');const answer=prompt('شمارهٔ آهنگ برای افزودن را وارد کن:\\n'+names);const n=Number(answer)-1;if(Number.isInteger(n)&&n>=0&&n<choices.length){pl.songIds.push(choices[n].id);savePlaylists();renderPlaylists();renderPlaylistDetail()}};
+ head.appendChild(add);detail.appendChild(head);
+ const members=songs.filter(s=>pl.songIds.includes(s.id));
+ if(!members.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='هنوز آهنگی داخل این پلی‌لیست نیست.';detail.appendChild(empty)}
+ members.forEach(s=>{const row=document.createElement('div');row.className='pl-song';const name=document.createElement('span');name.textContent='♫  '+s.name;const remove=document.createElement('button');remove.textContent='حذف';remove.onclick=()=>{pl.songIds=pl.songIds.filter(id=>id!==s.id);savePlaylists();renderPlaylists();renderPlaylistDetail()};const play=document.createElement('button');play.textContent='▶';play.onclick=()=>playSong(songs.findIndex(x=>x.id===s.id));const dl=document.createElement('button');dl.textContent='⇩';dl.title='دانلود آهنگ';dl.onclick=()=>downloadSong(s);row.append(name,play,dl,remove);detail.appendChild(row)});
+ document.getElementById('playlists').after(detail);
+}
+document.getElementById('createPlaylist').onclick=()=>{const name=document.getElementById('playlistName').value.trim();if(!name){alert('اول اسم پلی‌لیست رو بنویس.');return}if(playlists.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert('این اسم رو قبلاً استفاده کردی.');return}const pl={id:Date.now()+Math.random(),name,emoji:document.getElementById('playlistEmoji').value,songIds:[]};playlists.push(pl);document.getElementById('playlistName').value='';activePlaylist=pl.id;savePlaylists();renderPlaylists();renderPlaylistDetail()};
+
+// Artist pages and follow list (stored locally on this device)
+let activeArtistName='';
+let followedArtistNames=[];
+try{followedArtistNames=JSON.parse(localStorage.getItem('avora-followed-artists')||'[]')}catch(e){followedArtistNames=[]}
+function artistSongs(name){return songs.filter(song=>(song.artist||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase())}
+function artistInitial(name){return Array.from(name.trim())[0]||'♫'}
+function renderArtists(){
+ const names=[...new Set(songs.map(song=>(song.artist||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const grid=document.getElementById('artistGrid');
+ const followed=document.getElementById('followedArtists');
+ if(!grid||!followed)return;
+ grid.innerHTML='';followed.innerHTML='';
+ if(!names.length)grid.innerHTML='<div class="artist-empty">هنوز نام خواننده‌ای ثبت نشده. از دکمه ✎ کنار آهنگ در کتابخانه استفاده کن.</div>';
+ names.forEach(name=>{
+   const card=document.createElement('button');card.type='button';card.className='artist-card';
+   const avatar=document.createElement('div');avatar.className='artist-avatar';avatar.textContent=artistInitial(name);
+   const title=document.createElement('strong');title.textContent=name;
+   const count=document.createElement('small');count.textContent=artistSongs(name).length+' آهنگ';
+   card.append(avatar,title,count);card.onclick=()=>openArtist(name);grid.appendChild(card);
+ });
+ const followedNames=names.filter(name=>followedArtistNames.some(v=>v.toLocaleLowerCase()===name.toLocaleLowerCase()));
+ if(!followedNames.length)followed.innerHTML='<div class="artist-empty">هنوز هنرمندی دنبال نکردی.</div>';
+ followedNames.forEach(name=>{
+   const card=document.createElement('button');card.type='button';card.className='artist-card';
+   const avatar=document.createElement('div');avatar.className='artist-avatar';avatar.textContent=artistInitial(name);
+   const title=document.createElement('strong');title.textContent=name;
+   const count=document.createElement('small');count.textContent='دنبال می‌کنی · '+artistSongs(name).length+' آهنگ';
+   card.append(avatar,title,count);card.onclick=()=>openArtist(name);followed.appendChild(card);
+ });
+}
+function openArtist(name){
+ activeArtistName=name;
+ const list=artistSongs(name);
+ document.getElementById('artistDetailName').textContent=name;
+ document.getElementById('artistDetailAvatar').textContent=artistInitial(name);
+ document.getElementById('artistDetailStats').textContent=list.length+' آهنگ در کتابخانهٔ تو';
+ updateArtistFollowButton();
+ const box=document.getElementById('artistDetailTracks');box.innerHTML='';
+ list.forEach(song=>{
+   const row=document.createElement('div');row.className='artist-track';
+   const info=document.createElement('div');info.className='artist-track-info';
+   const title=document.createElement('strong');title.textContent=song.name;
+   const sub=document.createElement('small');sub.textContent=song.genre||'سبک ثبت نشده';
+   const play=document.createElement('button');play.type='button';play.textContent='▶';
+   play.onclick=()=>playSong(songs.findIndex(x=>x.id===song.id));
+   info.append(title,sub);row.append(info,play);box.appendChild(row);
+ });
+ document.getElementById('artistOverlay').classList.add('open');
+ document.getElementById('artistOverlay').setAttribute('aria-hidden','false');
+}
+function updateArtistFollowButton(){
+ const isFollowing=followedArtistNames.some(v=>v.toLocaleLowerCase()===activeArtistName.toLocaleLowerCase());
+ document.getElementById('artistFollowBtn').textContent=isFollowing?'✓ دنبال می‌کنی':'＋ دنبال کردن';
+}
+document.getElementById('artistFollowBtn').addEventListener('click',()=>{
+ const idx=followedArtistNames.findIndex(v=>v.toLocaleLowerCase()===activeArtistName.toLocaleLowerCase());
+ if(idx>=0)followedArtistNames.splice(idx,1);else followedArtistNames.push(activeArtistName);
+ try{localStorage.setItem('avora-followed-artists',JSON.stringify(followedArtistNames))}catch(e){}
+ updateArtistFollowButton();renderArtists();
+});
+function closeArtist(){document.getElementById('artistOverlay').classList.remove('open');document.getElementById('artistOverlay').setAttribute('aria-hidden','true')}
+document.getElementById('artistClose').addEventListener('click',closeArtist);
+document.getElementById('artistOverlay').addEventListener('click',e=>{if(e.target.id==='artistOverlay')closeArtist()});
+
+function renderRecent(){
+ const box=document.getElementById('recentTracks');if(!box)return;
+ let ids=[];try{ids=JSON.parse(localStorage.getItem('avora-recent-tracks')||'[]')}catch(e){}
+ const recent=ids.map(id=>songs.find(s=>String(s.id)===String(id))).filter(Boolean).slice(0,6);
+ box.innerHTML='';
+ if(!recent.length){box.innerHTML='<div class="empty">هنوز آهنگی پخش نکردی.</div>';return}
+ recent.forEach(song=>{
+  const row=document.createElement('div');row.className='recent-item';
+  const cover=document.createElement('div');cover.className='cover';cover.textContent='♫';
+  const info=document.createElement('div');info.className='info';
+  const title=document.createElement('strong');title.textContent=song.name;
+  const sub=document.createElement('small');sub.textContent=(song.artist||'هنرمند نامشخص')+' · '+(song.genre||'سبک نامشخص');
+  info.append(title,sub);
+  const btn=document.createElement('button');btn.textContent='▶ پخش';btn.onclick=()=>playSong(songs.findIndex(x=>String(x.id)===String(song.id)));
+  const dl=document.createElement('button');dl.textContent='⇩';dl.title='دانلود آهنگ';dl.onclick=()=>downloadSong(song);
+  row.append(cover,info,btn,dl);box.appendChild(row);
+ });
+}
+function render(){
+ renderArtists();renderRecent();renderDownloads();
+ let q=document.getElementById('search').value.trim().toLowerCase();
+ let list=songs.filter(s=>(!onlyFav||favorites.has(s.id))&&
+   (genre==='همه'||(s.genre||'').includes(genre))&&
+   [s.name,s.artist||'',s.genre||''].some(v=>v.toLowerCase().includes(q)));
+ document.getElementById('count').textContent=songs.length+' آهنگ';
+ trackBox.innerHTML='';
+ if(!list.length){trackBox.innerHTML='<div class="empty">آهنگی برای نمایش پیدا نشد. می‌تونی اطلاعات آهنگ‌هات رو ویرایش کنی.</div>';return}
+ list.forEach(s=>{
+  let d=document.createElement('div');d.className='track';
+  let i=songs.findIndex(x=>x.id===s.id);
+  d.innerHTML='<div class="cover">♫</div><div class="info"><strong></strong><small></small></div><button title="پخش">▶</button><button title="ویرایش اطلاعات" class="meta-edit">✎</button><button title="علاقه‌مندی">♡</button><button title="حذف">×</button><button title="افزودن به صف پخش">＋ صف</button><button title="دانلود آهنگ">⇩</button>';
+  d.querySelector('strong').textContent=s.name;
+  d.querySelector('.info small').textContent=(s.artist||'هنرمند نامشخص')+' · '+(s.genre||'سبک نامشخص');
+  let b=d.querySelectorAll('button');
+  b[0].onclick=()=>playSong(i);
+  b[1].onclick=()=>{
+    const artist=prompt('نام خواننده یا هنرمند:',s.artist||'');
+    if(artist===null)return;
+    const genres=['پاپ','رپ','هیپ‌هاپ','راک','R&B','الکترونیک','سنتی','کلاسیک','ترکی','سایر'];
+    const currentGenre=s.genre||'';
+    const menu=genres.map((g,n)=>(n+1)+'. '+g).join('\n');
+    const answer=prompt('شماره سبک موسیقی را وارد کن:\n'+menu+'\n\nفعلی: '+(currentGenre||'انتخاب نشده'),String(Math.max(1,genres.indexOf(currentGenre)+1)));
+    if(answer===null)return;
+    const n=Number(answer)-1;
+    s.artist=artist.trim();
+    if(Number.isInteger(n)&&n>=0&&n<genres.length)s.genre=genres[n];
+    else alert('شماره سبک معتبر نبود؛ نام هنرمند ذخیره شد.');
+    save(s).then(()=>{render();renderSearchResults()}).catch(()=>alert('ذخیره اطلاعات ناموفق بود.'));
+  };
+  b[2].textContent=favorites.has(s.id)?'♥':'♡';
+  b[2].onclick=()=>{favorites.has(s.id)?favorites.delete(s.id):favorites.add(s.id);render()};
+  b[3].onclick=()=>{if(confirm('این آهنگ از کتابخانه حذف شود؟'))remove(s.id)};
+  b[4].onclick=()=>queueSong(s.id);
+  b[5].onclick=()=>downloadSong(s);
+  trackBox.appendChild(d)
+ })
+}
+function downloadSong(song){
+ if(!song||!song.blob){alert('فایل این آهنگ در دسترس نیست.');return}
+ const mime=(song.blob.type||'').toLowerCase();
+ const extByMime={'audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/wav':'wav','audio/x-wav':'wav','audio/ogg':'ogg','audio/flac':'flac','audio/webm':'webm'};
+ const ext=extByMime[mime]||((song.name||'').match(/\.([a-z0-9]{2,5})$/i)||[])[1]||'mp3';
+ const base=(song.name||'AVORA-music').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_').trim()||'AVORA-music';
+ if(!downloadedIds.some(id=>String(id)===String(song.id))){downloadedIds.unshift(song.id);downloadedIds=downloadedIds.slice(0,500);saveDownloadedIds()}
+  renderDownloads();
+  const url=URL.createObjectURL(song.blob);
+ const a=document.createElement('a');a.href=url;a.download=base+'.'+ext;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function playSong(i){if(i<0||i>=songs.length)return;current=i;try{let ids=JSON.parse(localStorage.getItem('avora-recent-tracks')||'[]');ids=[String(songs[i].id),...ids.filter(x=>String(x)!==String(songs[i].id))].slice(0,20);localStorage.setItem('avora-recent-tracks',JSON.stringify(ids))}catch(e){}renderRecent();if(playingUrl)URL.revokeObjectURL(playingUrl);playingUrl=URL.createObjectURL(songs[i].blob);audio.src=playingUrl;audio.play();document.getElementById('playingTitle').textContent=songs[i].name;document.getElementById('playingArtist').textContent=songs[i].artist||'کتابخانهٔ شخصی';document.getElementById('fpTitle').textContent=songs[i].name;document.getElementById('fpArtist').textContent=(songs[i].artist||'کتابخانهٔ شخصی')+' · AVORA';document.getElementById('play').textContent='Ⅱ';document.getElementById('fpPlay').textContent='Ⅱ';updateFavButton()}
+document.getElementById('importBtn').onclick=()=>document.getElementById('files').click();
+document.getElementById('files').onchange=async e=>{for(let f of e.target.files){let s={id:Date.now()+Math.random(),name:f.name.replace(/\.[^.]+$/,''),blob:f,artist:'',genre:''};await save(s);songs.push(s)}render();refreshAdminSongOptions();e.target.value=''};
+
+function renderSearchResults(){
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase();
+ const box=document.getElementById('searchResults');
+ box.innerHTML='';
+ if(!q)return;
+ const matches=songs.filter(s=>[s.name,s.artist||'',s.genre||''].some(v=>String(v).toLocaleLowerCase().includes(q)));
+ if(!matches.length){
+   const msg=document.createElement('div');msg.className='empty';
+   msg.textContent='نتیجه‌ای پیدا نشد. اگر دنبال خواننده‌ای، اول نام او را با ✎ به یکی از آهنگ‌ها اضافه کن.';
+   box.appendChild(msg);return;
+ }
+ const cap=document.createElement('div');cap.className='search-caption';cap.textContent='نتایج جست‌وجو · '+matches.length+' مورد';box.appendChild(cap);
+ matches.slice(0,8).forEach(song=>{
+   const row=document.createElement('div');row.className='track';
+   const cover=document.createElement('div');cover.className='cover';cover.textContent='♫';
+   const info=document.createElement('div');info.className='info';
+   const title=document.createElement('strong');title.textContent=song.name;
+   const sub=document.createElement('small');sub.textContent=(song.artist||'هنرمند نامشخص')+' · '+(song.genre||'سبک نامشخص');
+   info.append(title,sub);
+   const play=document.createElement('button');play.textContent='▶';play.title='پخش آهنگ';
+   play.onclick=()=>playSong(songs.findIndex(x=>x.id===song.id));
+   const add=document.createElement('button');add.textContent='＋ صف';add.title='افزودن به صف پخش';add.onclick=()=>queueSong(song.id);
+   const dl=document.createElement('button');dl.textContent='⇩';dl.title='دانلود آهنگ';dl.onclick=()=>downloadSong(song);
+   row.append(cover,info,play,add,dl);box.appendChild(row);
+ });
+}
+document.getElementById('search').oninput=()=>{render();renderSearchResults()};
+document.getElementById('downloadSearch').oninput=renderDownloads;
+
+document.getElementById('allBtn').onclick=()=>{onlyFav=false;document.getElementById('allBtn').classList.add('active');document.getElementById('favBtn').classList.remove('active');render()};
+document.getElementById('favBtn').onclick=()=>{onlyFav=true;document.getElementById('favBtn').classList.add('active');document.getElementById('allBtn').classList.remove('active');render()};
+document.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>{genre=b.dataset.genre;document.querySelectorAll('[data-genre]').forEach(x=>x.classList.toggle('active',x===b));render()});
+function moodSearch(t){document.getElementById('search').value=t;render();document.getElementById('library').scrollIntoView({behavior:'smooth'})}
+document.getElementById('play').onclick=()=>{if(!audio.src){if(songs.length)playSong(0);return}audio.paused?audio.play():audio.pause();document.getElementById('play').textContent=audio.paused?'▶':'Ⅱ'};
+document.getElementById('prev').onclick=()=>playSong((current-1+songs.length)%songs.length);
+document.getElementById('next').onclick=playNext;
+audio.ontimeupdate=()=>{document.getElementById('bar').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'};
+audio.onended=()=>{if(repeatOne&&current>=0){audio.currentTime=0;audio.play();return}playNext()};
+function fmt(t){if(!Number.isFinite(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
+function openFull(){document.getElementById('fullPlayer').classList.add('open');document.getElementById('fullPlayer').setAttribute('aria-hidden','false');syncFull()}
+function closeFull(){document.getElementById('fullPlayer').classList.remove('open');document.getElementById('fullPlayer').setAttribute('aria-hidden','true')}
+function syncFull(){document.getElementById('fpPlay').textContent=audio.paused?'▶':'Ⅱ';document.getElementById('play').textContent=audio.paused?'▶':'Ⅱ';document.getElementById('elapsed').textContent=fmt(audio.currentTime);document.getElementById('duration').textContent=fmt(audio.duration);document.getElementById('seek').value=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;updateFavButton()}
+function updateFavButton(){let b=document.getElementById('fpFav');if(current>=0)b.textContent=favorites.has(songs[current].id)?'♥':'♡';else b.textContent='♡'}
+document.querySelector('.now').addEventListener('click',openFull);
+document.getElementById('closeFull').onclick=closeFull;
+document.getElementById('fpPlay').onclick=()=>{if(!audio.src){if(songs.length)playSong(0);return}audio.paused?audio.play():audio.pause();syncFull()};
+document.getElementById('fpPrev').onclick=()=>{if(songs.length)playSong((current-1+songs.length)%songs.length)};
+document.getElementById('fpNext').onclick=()=>{if(songs.length)playSong(shuffleMode?Math.floor(Math.random()*songs.length):(current+1)%songs.length)};
+document.getElementById('repeatBtn').onclick=()=>{repeatOne=!repeatOne;document.getElementById('repeatBtn').classList.toggle('active',repeatOne);document.getElementById('repeatBtn').textContent=repeatOne?'↻¹':'↻'};
+document.getElementById('fpShuffle').onclick=()=>{shuffleMode=!shuffleMode;document.getElementById('fpShuffle').classList.toggle('active',shuffleMode)};
+document.getElementById('fpDownload').onclick=()=>{if(current>=0)downloadSong(songs[current])};
+document.getElementById('fpFav').onclick=()=>{if(current<0)return;let id=songs[current].id;favorites.has(id)?favorites.delete(id):favorites.add(id);updateFavButton();render()};
+document.getElementById('seek').oninput=e=>{if(audio.duration)audio.currentTime=(Number(e.target.value)/1000)*audio.duration};
+document.getElementById('volume').oninput=e=>{audio.volume=Number(e.target.value)};
+audio.onplay=syncFull;audio.onpause=syncFull;
+audio.ontimeupdate=()=>{document.getElementById('bar').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%';syncFull()};
+document.getElementById('play').onclick=()=>{if(!audio.src){if(songs.length)playSong(0);return}audio.paused?audio.play():audio.pause();syncFull()};
+try{playlists=JSON.parse(localStorage.getItem('avora-v3-playlists')||'[]')}catch(e){playlists=[]}renderPlaylists();load();
+document.getElementById('queueToggle').onclick=()=>document.getElementById('queuePanel').classList.toggle('open');
+document.getElementById('clearQueue').onclick=()=>{playQueue=[];saveQueue();renderQueue()};
+
+// AVORA account UI demo: email or phone identifier; no real authentication yet
+let accountMode='login', accountMethod='email';
+const accountOverlay=document.getElementById('accountOverlay');
+const accountFormView=document.getElementById('accountFormView');
+const accountProfileView=document.getElementById('accountProfileView');
+const accountEmail=document.getElementById('accountEmail');
+const accountPhone=document.getElementById('accountPhone');
+const accountPassword=document.getElementById('accountPassword');
+const accountStatus=document.getElementById('accountStatus');
+function readLocalAccount(){try{return JSON.parse(localStorage.getItem('avora-local-account')||'null')}catch(e){return null}}
+function savedAccount(){let a=readLocalAccount();if(a)return a;try{let old=localStorage.getItem('avora-local-email');return old?{method:'email',value:old}:null}catch(e){return null}}
+function readProfileData(){try{return JSON.parse(localStorage.getItem('avora-profile-data')||'{}')}catch(e){return {}}}
+function renderProfilePlaylists(){
+ const box=document.getElementById('profilePlaylistList');if(!box)return;
+ let list=[];try{list=JSON.parse(localStorage.getItem('avora-v3-playlists')||'[]')}catch(e){}
+ box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="profile-playlist-empty">هنوز پلی‌لیستی نساختی.</div>';return}
+ list.forEach(pl=>{
+  const item=document.createElement('div');item.className='profile-playlist-item';
+  const name=document.createElement('strong');name.textContent=(pl.emoji||'🎵')+' '+(pl.name||'پلی‌لیست');
+  const count=document.createElement('small');count.textContent=(pl.songIds||[]).length+' آهنگ';
+  item.append(name,count);box.appendChild(item);
+ });
+}
+function refreshAccount(){
+  const a=savedAccount(),profile=readProfileData();
+  const displayName=profile.name||'کاربر AVORA',avatar=profile.avatar||'A';
+  document.getElementById('accountOpen').textContent=a?avatar:'A';
+  accountFormView.hidden=!!a;accountProfileView.hidden=!a;
+  document.getElementById('profileEmail').textContent=a?(a.method==='phone'?'☎ '+a.value:a.value):'';
+  document.getElementById('profileName').textContent=displayName;
+  const avatarNode=document.getElementById('profileAvatar');
+  avatarNode.innerHTML='';
+  if(profile.photo){const img=document.createElement('img');img.src=profile.photo;img.alt='عکس پروفایل';avatarNode.appendChild(img)}
+  else avatarNode.textContent=avatar;
+  renderProfilePlaylists();
+  document.getElementById('profileBio').textContent=profile.bio||'هنوز توضیحی برای پروفایلت ننوشتی.';
+  document.getElementById('profileNameInput').value=profile.name||'';
+  document.getElementById('profileBioInput').value=profile.bio||'';
+  document.querySelectorAll('#profileAvatarPicks button').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===avatar));
+}
+function openAccount(){refreshAccount();accountOverlay.classList.add('open');accountOverlay.setAttribute('aria-hidden','false')}
+function closeAccount(){accountOverlay.classList.remove('open');accountOverlay.setAttribute('aria-hidden','true');accountStatus.textContent='';accountPassword.value=''}
+function setAccountMode(mode){accountMode=mode;document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('signupTab').classList.toggle('active',mode==='signup');document.getElementById('accountSubmit').textContent=mode==='login'?'ادامه به AVORA':'ساخت پروفایل آزمایشی';accountPassword.autocomplete=mode==='login'?'current-password':'new-password';accountStatus.textContent=''}
+function setAccountMethod(method){
+  accountMethod=method;
+  document.getElementById('emailMethod').classList.toggle('active',method==='email');
+  document.getElementById('phoneMethod').classList.toggle('active',method==='phone');
+  document.getElementById('emailField').hidden=method!=='email';
+  document.getElementById('phoneField').hidden=method!=='phone';
+  accountEmail.required=method==='email';accountPhone.required=method==='phone';
+  accountStatus.textContent='';
+}
+
+let chosenProfileAvatar='🎧';
+document.getElementById('shareProfileBtn').addEventListener('click',async()=>{
+ const profile=readProfileData();
+ let playlists=[];try{playlists=JSON.parse(localStorage.getItem('avora-v3-playlists')||'[]')}catch(e){}
+ const title=profile.name||'کاربر AVORA';
+ const bio=profile.bio||'عاشق موسیقی و کشف صداهای تازه';
+ const playlistNames=playlists.slice(0,5).map(x=>x.name).filter(Boolean);
+ const message=`🎧 ${title} در AVORA\n${bio}${playlistNames.length?'\nپلی‌لیست‌ها: '+playlistNames.join('، '):''}\nAVORA — Feel Every Beat`;
+ try{if(navigator.share){await navigator.share({title:'پروفایل AVORA',text:message})}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);alert('متن پروفایل کپی شد؛ می‌تونی برای دیگران بفرستی.')}else{window.prompt('متن پروفایل را کپی کن:',message)}}catch(err){if(err.name!=='AbortError')alert('اشتراک‌گذاری در این مرورگر در دسترس نیست.')}
+});
+document.getElementById('profileEditToggle').addEventListener('click',()=>{
+ const form=document.getElementById('profileEditForm');form.hidden=!form.hidden;
+ const p=readProfileData();chosenProfileAvatar=p.avatar||'🎧';
+});
+document.querySelectorAll('#profileAvatarPicks button').forEach(b=>b.addEventListener('click',()=>{
+ chosenProfileAvatar=b.dataset.avatar;
+ const pd=readProfileData();delete pd.photo;try{localStorage.setItem('avora-profile-data',JSON.stringify(pd))}catch(e){};
+ document.querySelectorAll('#profileAvatarPicks button').forEach(x=>x.classList.toggle('selected',x===b));
+}));
+document.getElementById('profileEditForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const previous=readProfileData();
+ const data={name:document.getElementById('profileNameInput').value.trim()||'کاربر AVORA',avatar:chosenProfileAvatar,bio:document.getElementById('profileBioInput').value.trim()};
+ if(previous.photo)data.photo=previous.photo;
+ try{localStorage.setItem('avora-profile-data',JSON.stringify(data));refreshAccount();document.getElementById('profileEditForm').hidden=true;}
+ catch(err){alert('ذخیره پروفایل در این مرورگر ممکن نیست.')}
+});
+
+document.getElementById('profilePhotoInput').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('لطفاً یک فایل تصویری انتخاب کن.');return}
+ if(file.size>8*1024*1024){alert('حجم عکس باید کمتر از ۸ مگابایت باشد.');e.target.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement('canvas'),size=360;canvas.width=size;canvas.height=size;
+   const ctx=canvas.getContext('2d'),scale=Math.max(size/img.width,size/img.height);
+   const w=img.width*scale,h=img.height*scale;
+   ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+   const data=readProfileData();data.photo=canvas.toDataURL('image/jpeg',0.78);
+   try{localStorage.setItem('avora-profile-data',JSON.stringify(data));refreshAccount();document.getElementById('profileEditForm').hidden=false}
+   catch(err){alert('ذخیره عکس ممکن نشد؛ یک عکس کم‌حجم‌تر انتخاب کن.')}
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+});
+document.getElementById('accountOpen').addEventListener('click',openAccount);
+document.getElementById('accountClose').addEventListener('click',closeAccount);
+accountOverlay.addEventListener('click',e=>{if(e.target===accountOverlay)closeAccount()});
+document.getElementById('loginTab').addEventListener('click',()=>setAccountMode('login'));
+document.getElementById('signupTab').addEventListener('click',()=>setAccountMode('signup'));
+document.getElementById('emailMethod').addEventListener('click',()=>setAccountMethod('email'));
+document.getElementById('phoneMethod').addEventListener('click',()=>setAccountMethod('phone'));
+document.getElementById('accountForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const value=accountMethod==='email'?accountEmail.value.trim().toLowerCase():accountPhone.value.replace(/[^\d+]/g,'');
+  if(accountMethod==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){accountStatus.textContent='لطفاً یک ایمیل معتبر وارد کن.';return}
+  if(accountMethod==='phone'&&!/^\+?\d{8,15}$/.test(value)){accountStatus.textContent='شماره را همراه کد کشور و به‌صورت معتبر وارد کن.';return}
+  if(accountPassword.value.length<8){accountStatus.textContent='رمز عبور آزمایشی باید حداقل ۸ نویسه باشد.';return}
+  try{
+    localStorage.setItem('avora-local-account',JSON.stringify({method:accountMethod,value}));
+    refreshAccount();
+    accountStatus.textContent='پروفایل آزمایشی روی همین دستگاه فعال شد.';
+    setTimeout(()=>{accountPassword.value='';closeAccount()},650);
+  }catch(err){accountStatus.textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.'}
+});
+document.getElementById('accountLogout').addEventListener('click',()=>{
+  try{localStorage.removeItem('avora-local-account');localStorage.removeItem('avora-local-email')}catch(e){}
+  accountEmail.value='';accountPhone.value='';accountPassword.value='';
+  setAccountMode('login');
+});
+// AVORA v8.8: local settings and privacy preferences (demo only)
+const settingsOverlay=document.getElementById('settingsOverlay');
+const settingsForm=document.getElementById('settingsForm');
+function readAccountSettings(){
+  try{return JSON.parse(localStorage.getItem('avora-account-settings')||'{}')}catch(e){return {}}
+}
+function openSettings(){
+  const prefs=readAccountSettings(), account=savedAccount();
+  const accountEmailValue=account?(account.method==='email'?account.value:(prefs.contactEmail||'')):(prefs.contactEmail||'');
+  document.getElementById('settingsAccountEmail').value=accountEmailValue;
+  document.getElementById('settingsRecoveryEmail').value=prefs.recoveryEmail||'';
+  document.getElementById('settingsPrivate').checked=!!prefs.privateProfile;
+  document.getElementById('settingsListening').checked=prefs.listeningActivity!==false;
+  document.getElementById('settingsStatus').textContent='';
+  settingsOverlay.classList.add('open');
+  settingsOverlay.setAttribute('aria-hidden','false');
+}
+function closeSettings(){
+  settingsOverlay.classList.remove('open');
+  settingsOverlay.setAttribute('aria-hidden','true');
+}
+document.getElementById('settingsOpen').addEventListener('click',openSettings);
+document.getElementById('settingsClose').addEventListener('click',closeSettings);
+settingsOverlay.addEventListener('click',e=>{if(e.target===settingsOverlay)closeSettings()});
+document.getElementById('profileSettingsBtn').addEventListener('click',()=>{closeAccount();openSettings()});
+settingsForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('settingsAccountEmail').value.trim().toLowerCase();
+  const recovery=document.getElementById('settingsRecoveryEmail').value.trim().toLowerCase();
+  const status=document.getElementById('settingsStatus');
+  const validEmail=value=>!value||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  if(!validEmail(email)){status.textContent='لطفاً ایمیل حساب را به شکل معتبر وارد کن.';return}
+  if(!validEmail(recovery)){status.textContent='لطفاً ایمیل بازیابی را به شکل معتبر وارد کن.';return}
+  const prefs={
+    contactEmail:email,
+    recoveryEmail:recovery,
+    privateProfile:document.getElementById('settingsPrivate').checked,
+    listeningActivity:document.getElementById('settingsListening').checked
+  };
+  try{
+    const account=savedAccount();
+    if(account&&account.method==='email'){
+      if(!email){status.textContent='برای حساب ایمیلی، وارد کردن ایمیل حساب ضروری است.';return}
+      localStorage.setItem('avora-local-account',JSON.stringify({method:'email',value:email}));
+      prefs.contactEmail=email;
+    }
+    localStorage.setItem('avora-account-settings',JSON.stringify(prefs));
+    refreshAccount();
+    status.textContent='تنظیمات روی همین دستگاه ذخیره شد.';
+  }catch(err){status.textContent='ذخیره تنظیمات ممکن نشد؛ فضای مرورگر را بررسی کن.'}
+});
+
+
+
+// AVORA v9.2: Supabase connection bootstrap (public key only; no service-role key)
+function readSupabaseConfig(){
+  try{return JSON.parse(localStorage.getItem('avora-supabase-config')||'{}')}catch(e){return {}}
+}
+function showSupabaseStatus(message){const el=document.getElementById('supabaseStatus');if(el)el.textContent=message}
+function loadSupabaseConfig(){
+  const cfg=readSupabaseConfig();
+  document.getElementById('supabaseUrl').value=cfg.url||'';
+  document.getElementById('supabaseAnonKey').value=cfg.anonKey||'';
+  showSupabaseStatus(cfg.url?'اطلاعات پروژه روی همین دستگاه ذخیره شده؛ برای بررسی اتصال دکمه را بزن.':'هنوز پروژه‌ای متصل نشده است.');
+}
+document.getElementById('settingsOpen').addEventListener('click',loadSupabaseConfig);
+document.getElementById('supabaseTestBtn').addEventListener('click',async()=>{
+  const url=document.getElementById('supabaseUrl').value.trim().replace(/\/+$/,'');
+  const anonKey=document.getElementById('supabaseAnonKey').value.trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){showSupabaseStatus('آدرس پروژه باید شبیه https://your-project.supabase.co باشد.');return}
+  if(!anonKey||anonKey.length<20){showSupabaseStatus('کلید عمومی پروژه را کامل وارد کن.');return}
+  showSupabaseStatus('در حال بررسی اتصال...');
+  try{
+    const response=await fetch(url+'/auth/v1/settings',{method:'GET',headers:{apikey:anonKey}});
+    if(!response.ok)throw new Error(response.status===401?'کلید عمومی یا تنظیمات پروژه معتبر نیست.':'پاسخ سرور: '+response.status);
+    localStorage.setItem('avora-supabase-config',JSON.stringify({url,anonKey}));
+    showSupabaseStatus('اتصال به سرویس Supabase برقرار شد و تنظیمات ذخیره شد. مرحله بعد: ساخت جدول پروفایل‌ها و قوانین RLS.');
+  }catch(err){
+    showSupabaseStatus('اتصال انجام نشد: '+(err.message||'خطای شبکه')+' · آدرس و کلید را بررسی کن.');
+  }
+});
+document.getElementById('supabaseClearBtn').addEventListener('click',()=>{
+  try{localStorage.removeItem('avora-supabase-config')}catch(e){}
+  document.getElementById('supabaseUrl').value='';
+  document.getElementById('supabaseAnonKey').value='';
+  showSupabaseStatus('اطلاعات اتصال از این دستگاه پاک شد.');
+});
+
+
+// AVORA v8.9: catalog admin UI prototype. Real admin authorization must be server-side.
+let adminCatalogItems=[];
+try{adminCatalogItems=JSON.parse(localStorage.getItem('avora-admin-catalog')||'[]')}catch(e){adminCatalogItems=[]}
+function saveAdminCatalog(){try{localStorage.setItem('avora-admin-catalog',JSON.stringify(adminCatalogItems))}catch(e){document.getElementById('adminStatus').textContent='ذخیره‌سازی در مرورگر ممکن نشد.'}}
+function refreshAdminSongOptions(){
+ const select=document.getElementById('adminSongSelect');
+ if(!select)return;
+ const chosen=select.value;
+ select.innerHTML='<option value="">انتخاب آهنگ از کتابخانهٔ من</option>';
+ songs.forEach(song=>{
+  const option=document.createElement('option');
+  option.value=String(song.id);
+  option.textContent=song.name+(song.artist?' — '+song.artist:'');
+  select.appendChild(option);
+ });
+ if([...select.options].some(o=>o.value===chosen))select.value=chosen;
+}
+function renderAdminCatalog(){
+ const box=document.getElementById('adminCatalogList');if(!box)return;
+ box.innerHTML='';
+ if(!adminCatalogItems.length){box.innerHTML='<div class="empty">هنوز آهنگی به کاتالوگ آزمایشی اضافه نشده.</div>';return}
+ adminCatalogItems.forEach(item=>{
+  const row=document.createElement('div');row.className='admin-track';
+  const info=document.createElement('div');info.className='admin-track-info';
+  const title=document.createElement('strong');title.textContent=item.name;
+  const meta=document.createElement('small');meta.textContent=[item.artist||'هنرمند نامشخص',item.genre||'سبک نامشخص',item.country||'کشور نامشخص'].join(' · ');
+  info.append(title,meta);
+  const removeBtn=document.createElement('button');removeBtn.type='button';removeBtn.textContent='حذف';removeBtn.title='حذف از کاتالوگ آزمایشی';
+  removeBtn.onclick=()=>{adminCatalogItems=adminCatalogItems.filter(x=>String(x.id)!==String(item.id));saveAdminCatalog();renderAdminCatalog()};
+  row.append(info,removeBtn);box.appendChild(row);
+ });
+}
+document.getElementById('adminAddTrack').addEventListener('click',()=>{
+ const id=document.getElementById('adminSongSelect').value;
+ const song=songs.find(s=>String(s.id)===String(id));
+ const status=document.getElementById('adminStatus');
+ if(!song){status.textContent='اول یک آهنگ از کتابخانه انتخاب کن.';return}
+ if(adminCatalogItems.some(x=>String(x.id)===String(song.id))){status.textContent='این آهنگ قبلاً در کاتالوگ آزمایشی ثبت شده.';return}
+ adminCatalogItems.push({
+  id:song.id,name:song.name,artist:song.artist||'',
+  genre:document.getElementById('adminGenre').value.trim()||song.genre||'',
+  country:document.getElementById('adminCountry').value.trim(),
+  addedAt:new Date().toISOString()
+ });
+ saveAdminCatalog();renderAdminCatalog();status.textContent='آهنگ به کاتالوگ آزمایشی اضافه شد.';
+ document.getElementById('adminGenre').value='';document.getElementById('adminCountry').value='';
+});
+document.getElementById('adminPanelJump').addEventListener('click',()=>{
+ closeAccount();
+ document.getElementById('adminCatalog').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+setAccountMethod('email');refreshAccount();
+
+
+// AVORA v9.0: local-only messaging UI prototype. No network delivery.
+let avoraChats=[];
+let activeChatId=null;
+try{avoraChats=JSON.parse(localStorage.getItem('avora-local-chats')||'[]')}catch(e){avoraChats=[]}
+function persistChats(){try{localStorage.setItem('avora-local-chats',JSON.stringify(avoraChats))}catch(e){alert('فضای ذخیره‌سازی مرورگر کافی نیست.');}}
+function renderChatThreads(){
+ const box=document.getElementById('messageThreads');if(!box)return;
+ box.innerHTML='';
+ if(!avoraChats.length){box.innerHTML='<div class="chat-empty">هنوز گفت‌وگویی نداری. برای ساخت گفت‌وگوی آزمایشی، نام کاربری وارد کن.</div>';return}
+ [...avoraChats].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).forEach(chat=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='message-thread';
+  const avatar=document.createElement('div');avatar.className='message-avatar';avatar.textContent='♫';
+  const info=document.createElement('div');info.className='message-thread-info';
+  const name=document.createElement('strong');name.textContent='@'+chat.username;
+  const last=document.createElement('small');last.textContent=chat.messages.length?chat.messages[chat.messages.length-1].text:'گفت‌وگوی جدید';
+  info.append(name,last);const mark=document.createElement('span');mark.className='message-unread';mark.textContent='›';
+  btn.append(avatar,info,mark);btn.onclick=()=>openLocalChat(chat.id);box.appendChild(btn);
+ });
+}
+function openLocalChat(id){
+ const chat=avoraChats.find(c=>c.id===id);if(!chat)return;
+ activeChatId=id;document.getElementById('chatContactName').textContent='@'+chat.username;
+ renderChatMessages();const overlay=document.getElementById('chatOverlay');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+}
+function renderChatMessages(){
+ const chat=avoraChats.find(c=>c.id===activeChatId),box=document.getElementById('chatLog');if(!box)return;
+ box.innerHTML='';if(!chat||!chat.messages.length){box.innerHTML='<div class="chat-empty">هنوز پیامی ثبت نشده. این چت فقط پیش‌نمایش محلی است.</div>';return}
+ chat.messages.forEach(msg=>{
+  const bubble=document.createElement('div');bubble.className='chat-bubble '+(msg.from==='me'?'mine':'theirs');
+  const body=document.createElement('div');body.textContent=msg.text;
+  const time=document.createElement('time');time.textContent=new Date(msg.at).toLocaleString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  bubble.append(body,time);box.appendChild(bubble);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+function closeLocalChat(){document.getElementById('chatOverlay').classList.remove('open');document.getElementById('chatOverlay').setAttribute('aria-hidden','true');activeChatId=null}
+document.getElementById('newChatBtn').addEventListener('click',()=>{
+ const field=document.getElementById('newChatName'),username=field.value.trim().replace(/^@/,'');
+ if(!username){field.focus();return}
+ if(username.length<2){alert('نام کاربری باید حداقل دو حرف داشته باشد.');return}
+ let chat=avoraChats.find(c=>c.username.toLocaleLowerCase()===username.toLocaleLowerCase());
+ if(!chat){chat={id:'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),username,messages:[],updatedAt:Date.now()};avoraChats.push(chat);persistChats();renderChatThreads()}
+ field.value='';openLocalChat(chat.id);
+});
+document.getElementById('chatCompose').addEventListener('submit',e=>{
+ e.preventDefault();const input=document.getElementById('chatInput'),text=input.value.trim(),chat=avoraChats.find(c=>c.id===activeChatId);
+ if(!chat||!text)return;
+ chat.messages.push({from:'me',text,at:Date.now()});chat.updatedAt=Date.now();persistChats();input.value='';renderChatMessages();renderChatThreads();
+});
+document.getElementById('chatClose').addEventListener('click',closeLocalChat);
+document.getElementById('chatOverlay').addEventListener('click',e=>{if(e.target.id==='chatOverlay')closeLocalChat()});
+document.getElementById('chatDelete').addEventListener('click',()=>{
+ if(!activeChatId)return;
+ avoraChats=avoraChats.filter(c=>c.id!==activeChatId);persistChats();closeLocalChat();renderChatThreads();
+});
+renderChatThreads();
+
+
+// AVORA v9.1: sample community directory and local follow graph (demo only)
+const demoCommunityUsers=[
+ {id:'u01',username:'melody_soul',name:'ملودی',avatar:'🎧',bio:'عاشق پاپ و R&B؛ موسیقی برای همه لحظه‌ها.',genres:['پاپ','R&B']},
+ {id:'u02',username:'rockwave',name:'آرین',avatar:'🎸',bio:'راک، آلترناتیو و صداهای متفاوت.',genres:['راک','آلترناتیو']},
+ {id:'u03',username:'rap.mood',name:'رها',avatar:'🎤',bio:'رپ فارسی و بیت‌های پرانرژی.',genres:['رپ','هیپ‌هاپ']},
+ {id:'u04',username:'retro.night',name:'نیما',avatar:'🌙',bio:'آهنگ‌های قدیمی و حال‌وهوای نوستالژی.',genres:['نوستالژی','پاپ']},
+ {id:'u05',username:'electro.vibe',name:'سارا',avatar:'💿',bio:'الکترونیک، هاوس و پلی‌لیست‌های شبانه.',genres:['الکترونیک','هاوس']},
+ {id:'u06',username:'classic.notes',name:'مانی',avatar:'🎼',bio:'موسیقی سنتی و کلاسیک.',genres:['سنتی','کلاسیک']}
+];
+let followedUserIds=[];
+try{followedUserIds=JSON.parse(localStorage.getItem('avora-followed-users')||'[]')}catch(e){followedUserIds=[]}
+let activePublicUserId=null;
+const faNum=n=>Number(n||0).toLocaleString('fa-IR');
+function saveFollowedUsers(){try{localStorage.setItem('avora-followed-users',JSON.stringify(followedUserIds))}catch(e){}}
+function renderCommunity(){
+ const grid=document.getElementById('communityGrid');if(!grid)return;
+ const q=(document.getElementById('communitySearch').value||'').trim().toLocaleLowerCase();
+ const filtered=demoCommunityUsers.filter(u=>(u.name+' '+u.username+' '+u.genres.join(' ')).toLocaleLowerCase().includes(q));
+ grid.innerHTML='';
+ if(!filtered.length){grid.innerHTML='<div class="community-empty">کاربری با این جست‌وجو پیدا نشد.</div>';return}
+ filtered.forEach(user=>{
+  const card=document.createElement('div');card.className='community-card';
+  const avatar=document.createElement('div');avatar.className='community-avatar';avatar.textContent=user.avatar;
+  const name=document.createElement('strong');name.textContent=user.name;
+  const genres=document.createElement('small');genres.textContent='@'+user.username+' · '+user.genres.join('، ');
+  const follow=document.createElement('button');const isFollowing=followedUserIds.includes(user.id);
+  follow.className=isFollowing?'following':'';follow.textContent=isFollowing?'✓ دنبال می‌کنی':'＋ دنبال کردن';
+  follow.onclick=()=>toggleUserFollow(user.id);
+  card.append(avatar,name,genres,follow);card.onclick=e=>{if(e.target!==follow)openPublicUser(user.id)};
+  grid.appendChild(card);
+ });
+}
+function toggleUserFollow(id){
+ const i=followedUserIds.indexOf(id);
+ if(i>=0)followedUserIds.splice(i,1);else followedUserIds.push(id);
+ saveFollowedUsers();renderCommunity();
+ if(activePublicUserId===id)refreshPublicUser();
+}
+function openPublicUser(id){
+ activePublicUserId=id;refreshPublicUser();
+ const overlay=document.getElementById('userProfileOverlay');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+}
+function refreshPublicUser(){
+ const u=demoCommunityUsers.find(x=>x.id===activePublicUserId);if(!u)return;
+ document.getElementById('publicUserAvatar').textContent=u.avatar;
+ document.getElementById('publicUserName').textContent=u.name;
+ document.getElementById('publicUserHandle').textContent='@'+u.username;
+ document.getElementById('publicUserBio').textContent=u.bio;
+ document.getElementById('publicFollowerCount').textContent=faNum(u.id==='u01'?128:u.id==='u02'?84:42);
+ document.getElementById('publicFollowingCount').textContent=faNum(u.genres.length+7);
+ const btn=document.getElementById('publicFollowBtn'),following=followedUserIds.includes(u.id);
+ btn.textContent=following?'✓ دنبال می‌کنی':'＋ دنبال کردن';
+}
+function closePublicUser(){document.getElementById('userProfileOverlay').classList.remove('open');document.getElementById('userProfileOverlay').setAttribute('aria-hidden','true');activePublicUserId=null}
+document.getElementById('communitySearch').addEventListener('input',renderCommunity);
+document.getElementById('publicFollowBtn').addEventListener('click',()=>{if(activePublicUserId)toggleUserFollow(activePublicUserId)});
+document.getElementById('publicProfileClose').addEventListener('click',closePublicUser);
+document.getElementById('userProfileOverlay').addEventListener('click',e=>{if(e.target.id==='userProfileOverlay')closePublicUser()});
+document.getElementById('publicMessageBtn').addEventListener('click',()=>{
+ const u=demoCommunityUsers.find(x=>x.id===activePublicUserId);if(!u)return;
+ const field=document.getElementById('newChatName');field.value=u.username;
+ closePublicUser();document.getElementById('messagesSection').scrollIntoView({behavior:'smooth'});
+ const existing=avoraChats.find(c=>c.username.toLocaleLowerCase()===u.username.toLocaleLowerCase());
+ if(existing)openLocalChat(existing.id);else document.getElementById('newChatBtn').click();
+});
+document.getElementById('communityJumpBtn').addEventListener('click',()=>{
+ closeAccount();document.getElementById('communitySection').scrollIntoView({behavior:'smooth',block:'start'});
+});
+renderCommunity();
+
+</script>
+</body></html>
